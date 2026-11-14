@@ -144,7 +144,6 @@ a{color:inherit;text-decoration:none}
     <a href="#tools">업무 도구</a>
     <a href="#flows">업무 흐름도</a>
     <a href="#ai">AI 연결</a>
-    <a href="#links">관련 사이트</a>
   </nav>
   <div class="fs" aria-label="화면크기"><span>화면크기</span><button type="button" onclick="fs(-1)" aria-label="글자 작게">가−</button><button type="button" onclick="fs(1)" aria-label="글자 크게">가+</button></div>
 </header>
@@ -195,10 +194,6 @@ a{color:inherit;text-decoration:none}
     <div class="howto"><b>연결 방법</b><ol><li>claude.ai → 설정 → 커넥터 → 사용자 지정 커넥터 추가</li><li>위 주소를 붙여 넣고 추가 (Claude 유료 요금제)</li><li>새 채팅에서 「치트키 목차 보여줘」라고 물어보세요</li></ol></div>
   </section>
 
-  <section class="section" id="links" aria-labelledby="h-links">
-    <div class="sh"><h2 id="h-links">관련 사이트</h2><span>업무 중 자주 여는 공식 사이트</span></div>
-    <div class="apps" id="linkApps"></div>
-  </section>
 </main>
 
 <footer class="footer"><div class="wrap">
@@ -261,11 +256,6 @@ var FLOWS=[
  ['워크플로우_안전사고_대시보드.html','공사 중 안전사고 대응','🚨'],['워크플로우_도시계획_대시보드.html','도시·군관리계획 결정','🗺️'],
  ['워크플로우_환경영향평가_대시보드.html','환경영향평가 협의','🌿'],['워크플로우_엔지니어링평가_대시보드.html','엔지니어링·시공 평가','📊']
 ];
-var LINKS=[
- ['국가법령정보센터','https://www.law.go.kr','⚖️'],['나라장터','https://www.g2b.go.kr','🏛️'],['조달청','https://www.pps.go.kr','📦'],
- ['국토교통부','https://www.molit.go.kr','🏗️'],['세움터','https://cloud.eais.go.kr','🏠'],['산업안전포털','https://portal.kosha.or.kr','🦺'],
- ['학교알리미','https://www.schoolinfo.go.kr','🏫'],['브이월드','https://www.vworld.kr','🗺️'],['교행노트','https://gyohaeng.pages.dev','📓']
-];
 function u(f){return BASE+encodeURI(f)}
 function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i]}
 function byFile(f){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i][1]===f)return TOOLS[i]}
@@ -298,7 +288,6 @@ function renderCats(){
   document.getElementById('cnt').textContent=total+'개';
 }
 function renderFlows(){document.getElementById('flowApps').innerHTML=FLOWS.map(function(f){return tile(u(f[0]),f[1],f[2],'#F8F8F8')}).join('')}
-function renderLinks(){document.getElementById('linkApps').innerHTML=LINKS.map(function(l){return tile(l[1],l[0],l[2],'#FFFFFF')}).join('')}
 function go(){cur='all';renderTabs();renderCats();document.getElementById('tools').scrollIntoView({behavior:'smooth'})}
 function kw(w){document.getElementById('q').value=w;go()}
 function goHome(e){if(e)e.preventDefault();document.getElementById('q').value='';cur='all';renderTabs();renderCats();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}
@@ -314,7 +303,7 @@ function copy(btn){
 var fab=document.getElementById('fab');
 window.addEventListener('scroll',function(){fab.classList.toggle('on',window.scrollY>400)},{passive:true});
 document.getElementById('q').addEventListener('input',function(){cur='all';renderTabs();renderCats()});
-renderDock();renderTabs();renderCats();renderFlows();renderLinks();
+renderDock();renderTabs();renderCats();renderFlows();
 </script>
 </body>
 </html>
