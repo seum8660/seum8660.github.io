@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>학교시설 미니허브 — 현장에서 바로 쓰는 업무 도구</title>
-<meta name="description" content="학교시설 업무 치트키·계산기·업무 흐름도·AI 연결(MCP)을 한 화면에 모은 도구 모음 (개인 제작 업무 참고용)">
+<title>학교시설 미니허브 — 승민(미니)이 만든 학교시설 업무 도구</title>
+<meta name="description" content="학교시설 담당자 승민(미니)이 직접 만든 업무 치트키·MCP·계산 도구 모음 (개인 제작 업무 참고용)">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
@@ -12,200 +12,199 @@
   --blue:#0064FF;--blue-600:#0050D9;--blue-700:#003EA8;--blue-50:#E8F2FF;
   --ink:#191F28;--text:#333D4B;--sub:#4E5968;--mute:#8B95A1;
   --line:#E5E8EB;--line-2:#F2F4F6;--bg:#FFFFFF;--tile:#F2F4F6;--soft:#F9FAFB;
-  --focus:#0064FF;--warn:#FF9500;
-  --r-sm:8px;--r-md:12px;--r-lg:14px;--r-xl:20px;--r-tile:16px;--r-full:9999px;
-  --shadow:0 4px 12px rgba(0,0,0,.06);
+  --focus:#0064FF;--warn:#FF9500;--green:#00A85A;
+  --r-sm:8px;--r-md:12px;--r-lg:14px;--r-xl:20px;--r-full:9999px;
   --t:250ms cubic-bezier(0.22,1,0.36,1);
 }
-html{font-size:16px}html.fs1{font-size:14px}html.fs3{font-size:17.5px}html.fs4{font-size:19px}html.fs5{font-size:21px}
+html{font-size:16px;scroll-padding-top:76px}html.fs1{font-size:14px}html.fs3{font-size:17.5px}html.fs4{font-size:19px}html.fs5{font-size:21px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5;letter-spacing:-.012em;font-weight:500;word-break:keep-all;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p{margin:0}h1,h2,h3{color:var(--ink);font-weight:800}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.55;letter-spacing:-.012em;font-weight:500;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{color:var(--ink);font-weight:800}
 a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
-svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;flex:none}
 
-.header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.header .wrap{height:60px;display:flex;align-items:center;gap:32px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem;letter-spacing:-.03em;color:var(--ink);flex:none}
+/* 헤더 */
+.header{position:sticky;top:0;z-index:40;height:60px;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2)}
+.header .in{height:60px;max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.0625rem;letter-spacing:-.03em;color:var(--ink)}
 .brand .mark{width:30px;height:30px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff}
 .brand .mark svg{width:18px;height:18px;stroke-width:2.2}
-.nav{display:flex;gap:26px;overflow-x:auto}
-.nav a{font-size:.9375rem;font-weight:600;color:var(--sub);white-space:nowrap;padding:4px 0;transition:color var(--t)}
-.nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
-.nav a[aria-current="page"]{color:var(--blue)}
-.fs{margin-left:auto;display:flex;gap:4px;flex:none}
-.fs button{height:32px;min-width:36px;padding:0 8px;border:0;border-radius:var(--r-sm);background:var(--tile);color:var(--sub);font:600 .8125rem/1 inherit;cursor:pointer}
-.fs button:hover{color:var(--ink);background:var(--line)}
+.fs{margin-left:auto;display:flex;gap:4px}
+.fs button,.menu-btn{height:34px;min-width:36px;padding:0 8px;border:0;border-radius:var(--r-sm);background:var(--tile);color:var(--sub);font:600 .8125rem/1 inherit;cursor:pointer}
+.fs button:hover{background:var(--line);color:var(--ink)}
+.menu-btn{display:none;place-items:center;color:var(--ink)}
 
-.hero{margin-top:24px;padding:56px 48px 48px;background:var(--tile);border-radius:var(--r-xl)}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:600;color:var(--sub);margin-bottom:18px}
+/* 레이아웃 + 사이드바 */
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1320px;margin:0 auto}
+.side{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;padding:24px 12px 32px 20px;border-right:1px solid var(--line-2)}
+.side h4{margin:20px 10px 6px;font-size:.75rem;font-weight:700;color:var(--mute)}
+.side h4:first-child{margin-top:0}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-md);color:var(--sub);font-size:.9rem;font-weight:600;transition:background var(--t),color var(--t)}
+.side a:hover{background:var(--tile);color:var(--ink)}
+.side a.on{background:var(--blue-50);color:var(--blue)}
+.side svg.i{width:19px;height:19px}
+.side .ext::after{content:"↗";margin-left:auto;font-size:.75rem;color:var(--mute)}
+.scrim{display:none}
+main{padding:0 40px 0 44px;min-width:0}
+
+/* 첫 화면 */
+.hero{margin-top:28px;padding:48px 44px 40px;background:var(--tile);border-radius:var(--r-xl)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:.8125rem;font-weight:700;color:var(--sub);margin-bottom:16px}
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--blue)}
-.hero h1{font-size:3rem;line-height:1.15;letter-spacing:-.045em;margin-bottom:16px}
+.hero h1{font-size:2.75rem;line-height:1.16;letter-spacing:-.045em;margin-bottom:14px}
 .hero h1 em{font-style:normal;color:var(--blue)}
-.hero p{font-size:1.0625rem;color:var(--sub);margin-bottom:32px}
-.search{display:flex;align-items:center;max-width:600px;height:58px;border:0;border-radius:var(--r-lg);padding:0 7px 0 20px;background:#fff;transition:box-shadow var(--t)}
+.hero p{font-size:1.0625rem;color:var(--sub);margin-bottom:28px;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.stats span{background:#fff;border-radius:var(--r-full);padding:6px 14px;font-size:.8125rem;font-weight:700;color:var(--sub)}
+.stats b{color:var(--blue);margin-right:3px}
+.search{display:flex;align-items:center;max-width:600px;height:56px;border-radius:var(--r-lg);padding:0 7px 0 20px;background:#fff;transition:box-shadow var(--t)}
 .search:focus-within{box-shadow:0 0 0 2px var(--blue)}
-.search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:400 1rem/1.4 inherit;color:var(--ink)}
+.search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:500 1rem/1.4 inherit;color:var(--ink)}
 .search input::placeholder{color:var(--mute)}
-.search button{width:44px;height:44px;border-radius:var(--r-md);border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background var(--t)}
+.search button{width:42px;height:42px;border-radius:var(--r-md);border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
 .search button:hover{background:var(--blue-600)}
 .search button svg{width:20px;height:20px;stroke-width:2.2}
-.chips{margin-top:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8125rem;color:var(--mute)}
-.chips button{border:0;background:#fff;color:var(--sub);border-radius:var(--r-full);padding:6px 12px;font:600 .8125rem/1.4 inherit;cursor:pointer;transition:background var(--t),color var(--t)}
-.chips button:hover{background:var(--blue-50);color:var(--blue)}
 
-.section{padding:44px 0 8px}
-.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:22px}
-.sh h2{font-size:1.375rem;letter-spacing:-.025em}
-.sh .meta{font-size:.875rem;color:var(--mute)}
-.sh a.more{font-size:.875rem;font-weight:600;color:var(--sub)}
-.sh a.more:hover{color:var(--blue)}
-.rule{height:8px;background:var(--line-2);margin:36px -28px 0;border-radius:4px}
+/* 섹션 */
+.section{padding:52px 0 0}
+.sh{margin-bottom:22px}
+.sh h2{font-size:1.5rem;letter-spacing:-.03em}
+.sh p{margin-top:6px;color:var(--mute);font-size:.9375rem}
 
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:24px 8px}
-.app{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:6px 2px;border-radius:var(--r-md)}
-.ico{position:relative;width:64px;height:64px;border-radius:var(--r-xl);background:var(--tile);display:grid;place-items:center;color:var(--sub);transition:background var(--t),color var(--t),transform var(--t),box-shadow var(--t)}
-.app:hover .ico{background:var(--blue-50);color:var(--blue);transform:translateY(-2px)}
-.app:active .ico{transform:scale(.96)}
-.app b{font-size:.8125rem;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
-.badge{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--tile)}
-.app:hover .badge{box-shadow:0 0 0 2px var(--blue-50)}
-.dock{grid-template-columns:repeat(8,minmax(0,1fr))}
-.dock .ico{width:72px;height:72px;border-radius:22px;background:var(--blue-50);color:var(--blue)}
-.dock .ico svg{width:30px;height:30px}
-.dock .badge{box-shadow:0 0 0 2px var(--blue-50)}
-.dock .app:hover .ico{background:var(--blue);color:#fff}
+/* 작품 카드 */
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.work{border:1px solid var(--line);border-radius:var(--r-xl);padding:26px 26px 22px;display:flex;flex-direction:column;gap:14px;background:#fff;transition:border-color var(--t)}
+.work:hover{border-color:#C2DCFF}
+.work.wide{grid-column:1/-1;background:linear-gradient(0deg,#fff,#fff)}
+.work .top{display:flex;align-items:flex-start;gap:14px}
+.work .ico{width:48px;height:48px;border-radius:14px;background:var(--blue-50);color:var(--blue);display:grid;place-items:center;flex:none}
+.work .ico svg{width:24px;height:24px}
+.work h3{font-size:1.1875rem;letter-spacing:-.03em;line-height:1.3}
+.work .kind{display:block;font-size:.75rem;font-weight:700;color:var(--mute);margin-bottom:3px}
+.work .desc{font-size:.9375rem;color:var(--sub);line-height:1.6}
+.work ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.work li{display:flex;gap:8px;font-size:.875rem;color:var(--text)}
+.work li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:.55em;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{display:inline-flex;align-items:center;gap:4px;background:var(--tile);color:var(--sub);border-radius:var(--r-full);padding:6px 12px;font-size:.8125rem;font-weight:600;transition:background var(--t),color var(--t)}
+.chips a:hover{background:var(--blue-50);color:var(--blue)}
+.chips a.beta::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--warn);margin-left:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border:0;border-radius:var(--r-md);font:700 .9rem/1 inherit;cursor:pointer;transition:background var(--t)}
+.btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{background:var(--blue-600)}
+.btn-secondary{background:var(--tile);color:var(--ink)}.btn-secondary:hover{background:var(--line)}
+.url{display:flex;align-items:center;gap:8px;background:var(--tile);border-radius:var(--r-md);padding:6px 6px 6px 14px}
+.url code{flex:1;font:600 .8125rem/1.4 ui-monospace,Consolas,monospace;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.url .btn{min-height:34px;background:#fff;color:var(--blue);padding:0 12px;font-size:.8125rem}
+.url .btn:hover{background:var(--blue-50)}
+.howto{font-size:.8125rem;color:var(--mute)}
 
-.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:28px;padding:4px;background:var(--tile);border-radius:var(--r-full);width:max-content;max-width:100%}
-.tabs button{border:0;background:transparent;color:var(--sub);border-radius:var(--r-full);padding:8px 16px;font:600 .875rem/1.3 inherit;cursor:pointer;transition:background var(--t),color var(--t)}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.cat{margin-bottom:34px}
-.cat h3{font-size:.9375rem;color:var(--sub);font-weight:600;margin-bottom:16px;display:flex;gap:6px;align-items:baseline}
-.cat h3 span{color:var(--mute);font-weight:400;font-size:.8125rem}
-.empty{color:var(--sub);padding:12px 0}
-.empty a{color:var(--blue);font-weight:700}
-.note{display:flex;gap:10px;align-items:center;font-size:.8125rem;color:var(--sub);border-top:1px solid var(--line-2);padding-top:16px}
-.note .badge{position:static;flex:none;box-shadow:none}
+/* 전체 도구 */
+.all{border:1px solid var(--line);border-radius:var(--r-xl);overflow:hidden}
+.all summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;cursor:pointer;font-weight:700;color:var(--ink)}
+.all summary::-webkit-details-marker{display:none}
+.all summary span{font-size:.875rem;color:var(--mute);font-weight:600}
+.all summary svg{transition:transform var(--t)}
+.all[open] summary svg{transform:rotate(180deg)}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px;padding:4px 24px 24px;border-top:1px solid var(--line-2)}
+.group h4{font-size:.8125rem;color:var(--mute);font-weight:700;margin:18px 0 6px}
+.group a{display:flex;align-items:center;gap:8px;padding:7px 0;font-size:.9rem;color:var(--text);border-bottom:1px solid var(--line-2)}
+.group a:hover{color:var(--blue)}
+.group a .dot{width:6px;height:6px;border-radius:50%;background:var(--warn);flex:none}
+.results{display:none;margin-bottom:16px}
+.results.on{display:block}
+.results .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.results a{display:flex;flex-direction:column;gap:2px;padding:14px 16px;background:var(--tile);border-radius:var(--r-md)}
+.results a:hover{background:var(--blue-50)}
+.results b{color:var(--ink);font-size:.9375rem}.results span{font-size:.8125rem;color:var(--sub)}
+.results .none{color:var(--sub)}
+.note{display:flex;gap:8px;align-items:center;font-size:.8125rem;color:var(--mute);margin-top:14px}
+.note i{width:6px;height:6px;border-radius:50%;background:var(--warn);flex:none}
 
-.mcp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{border:1px solid var(--line-2);border-radius:var(--r-lg);padding:22px;background:#fff;display:flex;flex-direction:column;gap:10px}
-.card .top{display:flex;align-items:center;gap:12px}
-.card .ico{width:44px;height:44px;border-radius:var(--r-md);background:var(--blue-50);color:var(--blue)}
-.card .ico svg{width:22px;height:22px}
-.card h3{font-size:1.0625rem}
-.card .pill{font-size:.6875rem;font-weight:700;color:var(--blue-700);background:var(--blue-50);border-radius:var(--r-full);padding:2px 8px;margin-left:6px;vertical-align:2px}
-.card p{font-size:.875rem;color:var(--sub);flex:1}
-.url{display:flex;align-items:center;gap:8px;background:var(--tile);border:0;border-radius:var(--r-md);padding:6px 6px 6px 14px}
-.url code{flex:1;font:500 .8125rem/1.4 ui-monospace,Consolas,monospace;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.btn{border:0;background:#fff;color:var(--blue);border-radius:var(--r-sm);padding:8px 14px;font:700 .8125rem/1.3 inherit;cursor:pointer;transition:background var(--t)}
-.btn:hover{background:var(--blue-50)}
-.steps{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:.8125rem;color:var(--sub)}
-.steps span{display:inline-flex;align-items:center;gap:8px;background:var(--tile);border:0;border-radius:var(--r-full);padding:6px 12px 6px 6px}
-.steps b{width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:.6875rem;display:grid;place-items:center}
-
+/* 푸터·떠있는 버튼 */
 .footer{margin-top:72px;background:var(--tile)}
-.footer .wrap{padding:28px 28px 40px;font-size:.8125rem;color:var(--sub);line-height:1.9}
+.footer .in{max-width:1320px;margin:0 auto;padding:28px 24px 40px;font-size:.8125rem;color:var(--sub);line-height:1.9}
 .footer strong{color:var(--ink)}
 .footer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-
-.fab{position:fixed;right:22px;bottom:22px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity var(--t),transform var(--t),background var(--t)}
+.fab{position:fixed;right:22px;bottom:22px;z-index:45;width:52px;height:52px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity var(--t),transform var(--t)}
 .fab.on{opacity:1;transform:none;pointer-events:auto}
 .fab:hover{background:var(--blue-600)}
-.fab svg{width:22px;height:22px;stroke-width:2}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--r-full);padding:10px 18px;font-size:.875rem;opacity:0;transition:opacity var(--t);pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--r-full);padding:10px 18px;font-size:.875rem;opacity:0;transition:opacity var(--t);pointer-events:none;z-index:70}
 .toast.on{opacity:1}
 
-@media (max-width:860px){.dock{grid-template-columns:repeat(4,minmax(0,1fr))}.mcp{grid-template-columns:1fr}}
-@media (max-width:600px){
-  .wrap{padding:0 18px}
-  .header .wrap{gap:16px}.brand span{display:none}.nav{gap:16px}.nav a{font-size:.875rem}
-  .hero{padding:32px 22px 28px;margin-top:16px}.hero h1{font-size:2rem}.rule{margin:28px -18px 0}.hero p{font-size:.9375rem}
-  .apps{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 4px}
-  .ico{width:56px;height:56px;border-radius:14px}.dock .ico{width:60px;height:60px;border-radius:15px}
-  .app b{font-size:.75rem}
-  .tabs{width:auto;border-radius:12px}
-  .footer .wrap{padding:24px 18px 36px}
+@media (max-width:1100px){.works{grid-template-columns:1fr}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:960px){
+  .layout{display:block}.menu-btn{display:grid}
+  .side{position:fixed;z-index:60;left:0;top:0;height:100vh;width:276px;background:#fff;border-right:0;box-shadow:0 8px 24px rgba(0,0,0,.10);transform:translateX(-105%);transition:transform var(--t)}
+  .side.open{transform:none}
+  .scrim{position:fixed;inset:0;z-index:55;background:rgba(25,31,40,.5)}.scrim.open{display:block}
+  main{padding:0 20px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:600px){
+  .header .in{padding:0 14px}.brand span:last-child{display:none}
+  .hero{padding:30px 22px 26px;margin-top:16px}.hero h1{font-size:1.9rem}.hero p{font-size:.9375rem}
+  .work{padding:22px 20px 18px}.groups,.results .list{grid-template-columns:1fr}
+  .footer .in{padding:24px 18px 36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 
-<header class="header">
-  <div class="wrap">
-    <a class="brand" href="#top" onclick="goHome(event)" aria-label="미니허브 홈"><span class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>학교시설 미니허브</span></a>
-    <nav class="nav" aria-label="주 메뉴">
-      <a href="#top" onclick="goHome(event)" aria-current="page">홈</a>
-      <a href="#tools">업무 도구</a>
-      <a href="#flows">업무 흐름도</a>
-      <a href="#ai">AI 연결</a>
-    </nav>
-    <div class="fs" role="group" aria-label="화면크기"><button type="button" onclick="fs(-1)" aria-label="글자 작게">가−</button><button type="button" onclick="fs(1)" aria-label="글자 크게">가+</button></div>
-  </div>
-</header>
+<header class="header"><div class="in">
+  <button class="menu-btn" type="button" onclick="side(true)" aria-label="메뉴 열기" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#top" onclick="goHome(event)" aria-label="미니허브 홈"><span class="mark"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span><span>학교시설 미니허브</span></a>
+  <div class="fs" role="group" aria-label="화면크기"><button type="button" onclick="fs(-1)" aria-label="글자 작게">가−</button><button type="button" onclick="fs(1)" aria-label="글자 크게">가+</button></div>
+</div></header>
 
-<main class="wrap" id="top">
+<div class="layout">
+<aside class="side" id="side" aria-label="사이드 메뉴">
+  <h4>바로가기</h4>
+  <a href="#top" data-sec="top" onclick="goHome(event)"><span data-ic="home"></span>홈</a>
+  <h4>내가 만든 것</h4>
+  <div id="sideWorks"></div>
+  <h4>더 보기</h4>
+  <a href="#all" data-sec="all" onclick="openAll()"><span data-ic="board"></span>전체 도구 목록</a>
+  <a class="ext" href="https://github.com/seum8660" target="_blank" rel="noopener"><span data-ic="code"></span>GitHub</a>
+</aside>
+<div class="scrim" id="scrim" onclick="side(false)"></div>
+
+<main id="top">
   <section class="hero" aria-labelledby="h1">
-    <div class="eyebrow"><i></i>학교시설 담당자가 만든 업무 도구 모음</div>
-    <h1 id="h1">학교시설 업무,<br><em>한 화면에서</em> 바로.</h1>
-    <p>계산기 · 판정기 · 업무 흐름도 · 질의회신을 눌러서 바로 열어 보세요.</p>
-    <form class="search" role="search" onsubmit="go();return false">
+    <div class="eyebrow"><i></i>학교시설 담당자 승민(미니)의 업무 도구</div>
+    <h1 id="h1">현장에서 필요해서<br><em>직접 만들었어요.</em></h1>
+    <p>학교시설 업무를 하며 불편했던 것들을 하나씩 도구로 만들었어요. 업무 사전부터 AI 연결, 계약·정산 계산기까지 필요한 것을 골라 쓰세요.</p>
+    <div class="stats"><span><b>68</b>개 업무 정리</span><span><b>46</b>편 업무 흐름도</span><span><b>15,070</b>건 질의회신</span><span><b>28</b>종 계산·판정 도구</span></div>
+    <form class="search" role="search" onsubmit="return false">
       <label for="q" class="sr">도구 찾기</label>
-      <input id="q" type="search" placeholder="무엇을 계산하거나 확인해야 하나요?">
-      <button type="submit" aria-label="찾기"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <input id="q" type="search" placeholder="찾는 도구가 있나요? 예) 지연배상금, 공사기간">
+      <button type="submit" aria-label="찾기"><span data-ic="search"></span></button>
     </form>
-    <div class="chips"><span>자주 찾는 말</span><button type="button" onclick="kw('물가변동')">물가변동</button><button type="button" onclick="kw('공사기간')">공사기간</button><button type="button" onclick="kw('설계용역비')">설계용역비</button><button type="button" onclick="kw('표준품셈')">표준품셈</button><button type="button" onclick="kw('체크리스트')">체크리스트</button></div>
   </section>
 
-  <section class="section" aria-labelledby="h-dock">
-    <div class="sh"><h2 id="h-dock">자주 쓰는 도구</h2><span class="meta">새 창으로 열려요</span></div>
-    <div class="apps dock" id="dock"></div>
+  <section class="section" id="works" aria-labelledby="h-works">
+    <div class="results" id="results" aria-live="polite"></div>
+    <div class="sh"><h2 id="h-works">내가 만든 것</h2><p>비슷한 도구는 하나로 묶었어요. 카드 아래 이름을 누르면 바로 열려요.</p></div>
+    <div class="works" id="worksGrid"></div>
   </section>
 
-  <div class="rule"></div>
-  <section class="section" id="tools" aria-labelledby="h-tools">
-    <div class="sh"><h2 id="h-tools">업무 도구</h2><span class="meta" id="cnt"></span></div>
-    <div class="tabs" role="tablist" id="tabs"></div>
-    <div id="cats"></div>
-    <p class="note"><span class="badge" aria-hidden="true"></span>주황 점은 검증 중인 도구예요. 결과는 참고용으로만 쓰시고 실제 집행은 계약서·관계 법령·집행기준으로 확인해 주세요.</p>
-  </section>
-
-  <div class="rule"></div>
-  <section class="section" id="flows" aria-labelledby="h-flows">
-    <div class="sh"><h2 id="h-flows">업무 흐름도</h2><a class="more" href="https://seum8660.github.io/school_bible/워크플로우_통합보드.html" target="_blank" rel="noopener">통합 보드 보기 ›</a></div>
-    <div class="apps" id="flowApps"></div>
-  </section>
-
-  <div class="rule"></div>
-  <section class="section" id="ai" aria-labelledby="h-ai">
-    <div class="sh"><h2 id="h-ai">AI 연결 (MCP)</h2><span class="meta">Claude에 주소 한 줄이면 돼요</span></div>
-    <div class="mcp">
-      <div class="card">
-        <div class="top"><span class="ico" data-i="school"></span><h3>전남시설 MCP<span class="pill">추천</span></h3></div>
-        <p>치트키 책·매뉴얼 요약·업무 흐름·질의회신 15,070건에서 근거를 찾아 답해 드려요.</p>
-        <div class="url"><code>https://jeonnam-sisul-mcp.fly.dev/mcp</code><button class="btn" type="button" onclick="copy(this)">복사</button></div>
-      </div>
-      <div class="card">
-        <div class="top"><span class="ico" data-i="ruler"></span><h3>표준품셈 MCP</h3></div>
-        <p>2026 건설공사 표준품셈 항목과 본문을 찾아 드려요.</p>
-        <div class="url"><code>https://pyojunpumsem-mcp.fly.dev/mcp</code><button class="btn" type="button" onclick="copy(this)">복사</button></div>
-      </div>
-    </div>
-    <div class="steps"><span><b>1</b>claude.ai 설정 → 커넥터</span><span><b>2</b>사용자 지정 커넥터 추가 → 주소 붙여 넣기</span><span><b>3</b>「치트키 목차 보여줘」</span></div>
+  <section class="section" aria-labelledby="h-all">
+    <div class="sh"><h2 id="h-all">전체 도구 목록</h2><p>이름으로 바로 찾고 싶을 때 펼쳐 보세요.</p></div>
+    <details class="all" id="all"><summary>분야별 전체 도구 <span>28개 <svg class="i" viewBox="0 0 24 24" style="display:inline-block;width:18px;height:18px;vertical-align:-4px"><path d="M6 9l6 6 6-6"/></svg></span></summary><div class="groups" id="groups"></div></details>
+    <p class="note"><i></i>주황 점은 검증 중인 도구예요. 결과는 참고용으로만 쓰시고 실제 집행은 계약서·관계 법령·집행기준으로 확인해 주세요.</p>
   </section>
 </main>
+</div>
 
-<footer class="footer"><div class="wrap">
+<footer class="footer"><div class="in">
   <strong>학교시설 미니허브</strong> · 만든 사람 승민(미니) · 전라남도교육청 교육시설과<br>
   학교시설 담당자가 직접 만든 업무 참고용 도구 모음이며 공식 누리집이 아닙니다. 법령은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> 현행 원문을 확인하고, 질의회신은 법적 구속력이 없음을 유의해 주세요.<br>
   의견·오류 제보: <a href="https://github.com/seum8660/seum8660.github.io/issues" target="_blank" rel="noopener">GitHub 의견 남기기</a> · 개인정보와 방문 기록을 수집하지 않아요.
 </div></footer>
 
-<button class="fab" id="fab" type="button" onclick="goHome(event)" aria-label="홈으로"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></button>
+<button class="fab" id="fab" type="button" onclick="goHome(event)" aria-label="홈으로"><span data-ic="home"></span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -246,80 +245,110 @@ var IC={
  alert:'<path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
  map:'<path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5z"/><path d="M9 4v13M15 6.5v13"/>',
  leaf:'<path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 16-10-1 9-5 16-9 17z"/><path d="M4 21c4-4 7-7 11-11"/>',
+ star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/>',
  chart:'<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>'
 };
+IC.home='<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
+IC.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+IC.code='<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>';
+IC.plug='<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>';
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||IC.doc)+'</svg>'}
 
-var BASE='https://seum8660.github.io/school_bible/';
-var CATS=[{id:'all',name:'전체'},{id:'budget',name:'사업비·예산'},{id:'design',name:'설계·발주'},{id:'contract',name:'계약·정산'},{id:'site',name:'공사·현장'},{id:'price',name:'단가·검색'},{id:'doc',name:'문서·현황'}];
-var TOOLS=[
- ['budget','간단사업비_산출_대시보드.html','간단 사업비 산출','설계비·감리비·부대비를 한 번에 계산',0,'coins'],
- ['budget','사업비_산출_대시보드.html','사업비 산출','사업 전체 비용을 항목별로 산출',0,'receipt'],
- ['budget','설계용역비_산출_대시보드.html','설계용역비 산출','요율로 설계용역비 계산',0,'compass'],
- ['budget','추산이_개략공사비_대시보드.html','개략공사비 추산','규모·용도로 개략 공사비 추산',0,'building'],
- ['budget','간단내역서_산출_대시보드.html','간단 내역서','소규모 공사 내역서 작성',0,'list'],
- ['design','공사기간_산출_대시보드.html','공사기간 산정','적정 공사기간 산정·검토',0,'calendar'],
- ['design','기상데이터_체크.html','기상데이터 체크','지역별 비작업일수 확인',0,'weather'],
- ['design','감리발주_방식_대시보드.html','감리 발주방식','감리·감독 발주방식 판정',0,'eye'],
- ['design','현장기술자_배치기준_판정기.html','기술자 배치기준','현장 배치 기술인 기준 판정',0,'worker'],
- ['design','발주자_체크리스트.html','발주자 체크리스트','발주자 의무를 단계별로 점검',0,'checklist'],
- ['contract','물가변동_조정_판정기.html','물가변동 판정기','ES 조정 요건 판정·조정금액 계산',1,'trend'],
- ['contract','지연배상금_계산기.html','지연배상금 계산기','지체일수와 지연배상금·한도 계산',1,'clock'],
- ['contract','공기연장_간접비_산정기.html','공기연장 간접비','공기연장 간접공사비 산정',0,'hourglass'],
- ['contract','공사기간_연장_검토.html','공기연장 검토','연장 사유·기간 적정성 검토',1,'calcheck'],
- ['contract','선금기성금준공금 정산기.html','공사계약지급 보고서','선금·기성금·준공금 지급과 정산',0,'card'],
- ['contract','계약_해제해지_정산기.html','해제·해지 정산기','타절 기성 정산·보증금 처리',1,'cut'],
- ['contract','하도급_적정성_심사_계산기.html','하도급 심사 계산기','하도급 적정성 심사 점수 계산',0,'hand'],
- ['contract','파일공사_정산검토_대시보드.html','파일공사 정산','파일 물량·정산 내역 검토',0,'pile'],
- ['site','공사현장_관리.html','공사현장 관리','현장 점검·기록을 날짜별로 정리',0,'helmet'],
- ['site','착공서류_체크리스트.html','제출서류 체크리스트','계약·착공·준공·청구 서류 확인',0,'check'],
- ['price','표준품셈_검색_대시보드.html','표준품셈 검색','2026 표준품셈 항목 찾기',0,'ruler'],
- ['price','일위대가_검색_대시보드.html','일위대가 검색','일위대가 호표·단가 검색',0,'calc'],
- ['price','단가검색_대시보드.html','2027 시설단가','시설공사 단가 검색·비교',0,'tag'],
- ['price','조달청_가격정보_대시보드.html','조달청 가격정보','조달청 가격정보 품목별 조회',0,'box'],
- ['price','molit-faq/','질의회신 검색','국토부·국민신문고 회신 15,070건',0,'message'],
- ['doc','문서자동생성기.html','문서자동생성기','업무 문서를 서식에 맞춰 생성',0,'doc'],
- ['doc','현황보고서_작성기.html','현황보고서 작성기','학교별 시설현황 보고서 작성',0,'school'],
- ['doc','견적이.html','견적이','견적서 작성·비교',0,'wallet']
+var B='https://seum8660.github.io/school_bible/';
+function u(f){return B+encodeURI(f)}
+// [파일, 이름, 설명, 검증중]
+var T={
+ bible:['bible.html','업무 치트키','학교시설 업무 사전'],board:['워크플로우_통합보드.html','업무 흐름 통합 보드','프로세스 보드 26종'],
+ cycle:['워크플로우_전주기_대시보드.html','기획부터 준공까지','사업 전체 단계'],change:['워크플로우_설계변경_대시보드.html','설계변경·계약금액 조정','실정보고~변경계약'],
+ permit:['워크플로우_인허가_대시보드.html','학교시설 인허가','도시계획~대장 등재'],accident:['워크플로우_안전사고_대시보드.html','공사 중 안전사고 대응','초동조치~작업재개'],
+ es:['물가변동_조정_판정기.html','물가변동 판정기','ES 요건 판정·조정금액',1],delay:['지연배상금_계산기.html','지연배상금 계산기','지체일수·배상금·한도',1],
+ indirect:['공기연장_간접비_산정기.html','공기연장 간접비','간접공사비 산정'],extend:['공사기간_연장_검토.html','공기연장 검토','연장 사유·기간 검토',1],
+ pay:['선금기성금준공금 정산기.html','공사계약지급 보고서','선금·기성금·준공금'],cancel:['계약_해제해지_정산기.html','해제·해지 정산기','타절 정산·보증금',1],
+ sub:['하도급_적정성_심사_계산기.html','하도급 심사 계산기','하도급 적정성 점수'],pile:['파일공사_정산검토_대시보드.html','파일공사 정산','파일 물량·정산 검토'],
+ budget:['간단사업비_산출_대시보드.html','간단 사업비 산출','설계비·감리비·부대비'],budget2:['사업비_산출_대시보드.html','사업비 산출','사업비 항목별 산출'],
+ design:['설계용역비_산출_대시보드.html','설계용역비 산출','요율로 설계용역비'],rough:['추산이_개략공사비_대시보드.html','추산이 개략공사비','규모·용도로 공사비 추산'],
+ period:['공사기간_산출_대시보드.html','공사기간 산정','적정 공사기간 산정'],weather:['기상데이터_체크.html','기상데이터 체크','지역별 비작업일수'],
+ pumsem:['표준품셈_검색_대시보드.html','표준품셈 검색','2026 표준품셈'],ilwi:['일위대가_검색_대시보드.html','일위대가 검색','호표·단가'],
+ price:['단가검색_대시보드.html','2027 시설단가','시설공사 단가'],pps:['조달청_가격정보_대시보드.html','조달청 가격정보','품목별 가격'],
+ faq:['molit-faq/','질의회신 검색','국토부·국민신문고 15,070건'],
+ docs:['착공서류_체크리스트.html','제출서류 체크리스트','계약·착공·준공·청구 서류'],owner:['발주자_체크리스트.html','발주자 체크리스트','발주자 의무 점검'],
+ engineer:['현장기술자_배치기준_판정기.html','기술자 배치기준','현장 배치 기술인'],cm:['감리발주_방식_대시보드.html','감리 발주방식','감리·감독 방식 판정'],
+ site:['공사현장_관리.html','공사현장 관리','현장 점검·기록'],docgen:['문서자동생성기.html','문서자동생성기','업무 문서 자동 작성'],
+ report:['현황보고서_작성기.html','현황보고서 작성기','학교별 시설현황 보고서'],quote:['견적이.html','견적이','견적서 작성·비교'],
+ simple:['간단내역서_산출_대시보드.html','간단 내역서','소규모 공사 내역서']
+};
+var WORKS=[
+ {id:'w-bible',wide:1,icon:'book',kind:'업무 사전 · 웹사이트',title:'학교시설업무 치트키',
+  desc:'처음 학교시설 업무를 맡은 사람이 선배에게 묻듯 찾아볼 수 있게 만든 업무 사전이에요.',
+  pts:['상황별로 찾기 25가지 — 지금 겪는 일에서 출발','업무 68개를 「한마디로 · 처음 맡았다면 · 근거」로 정리','업무 흐름도 46편과 매뉴얼·지침 요약 53편'],
+  tools:['board','cycle','change','permit','accident'],open:'bible'},
+ {id:'w-mcp',icon:'plug',kind:'AI 연결 · MCP 서버',title:'전남시설 MCP',
+  desc:'Claude가 치트키·질의회신을 직접 찾아 근거와 함께 답하도록 만든 연결 도구예요.',
+  pts:['치트키 책 153건·질의회신 15,070건 검색','업무 이름만 대면 단계별 담당·근거·시기 표','치트키가 바뀌면 하루 두 번 자동 갱신'],
+  url:'https://jeonnam-sisul-mcp.fly.dev/mcp'},
+ {id:'w-pumsem',icon:'ruler',kind:'AI 연결 · MCP 서버',title:'표준품셈 MCP',
+  desc:'2026 건설공사 표준품셈을 Claude에서 항목코드와 본문으로 찾을 수 있게 했어요.',
+  pts:['공통·건축·유지관리, 전기·소방·정보통신','항목 검색과 절 단위 조회'],url:'https://pyojunpumsem-mcp.fly.dev/mcp'},
+ {id:'w-contract',icon:'receipt',kind:'계산기 시리즈',title:'계약관리·정산 도구',
+  desc:'계약 이후 자주 막히는 판정과 정산을 계산기로 만들었어요.',
+  pts:['물가변동(ES) 요건 판정과 조정금액','지연배상금·공기연장 간접비 산정','타절 정산과 하도급 심사 점수'],
+  tools:['es','delay','indirect','extend','pay','cancel','sub','pile']},
+ {id:'w-budget',icon:'coins',kind:'계산기 시리즈',title:'사업비·설계비 산출',
+  desc:'사업 계획 단계에서 필요한 비용을 처음 하는 사람도 계산할 수 있게 했어요.',
+  pts:['공사비로 설계비·감리비·부대비 한 번에','규모·용도로 개략 공사비 추산'],tools:['budget','budget2','design','rough','simple']},
+ {id:'w-period',icon:'calendar',kind:'검토 도구',title:'공사기간 산정',
+  desc:'적정 공사기간 가이드라인에 맞춰 공기를 산정하고 검토해요.',
+  pts:['지역별 기상 비작업일수 반영','공기연장 사유·기간 검토'],tools:['period','weather','extend']},
+ {id:'w-search',icon:'search',kind:'검색 도구',title:'단가·품셈·질의회신 검색',
+  desc:'내역 검토와 판단 근거를 찾을 때 쓰는 검색 도구 모음이에요.',
+  pts:['표준품셈·일위대가·시설단가·조달청 가격','국토부·국민신문고 질의회신 15,070건'],tools:['faq','pumsem','ilwi','price','pps']},
+ {id:'w-field',wide:1,icon:'checklist',kind:'업무 지원 도구',title:'발주·현장·문서 도구',
+  desc:'발주부터 준공까지 빠뜨리기 쉬운 것을 점검하고 문서를 쉽게 만들어요.',
+  pts:['제출서류·발주자 의무 체크리스트','기술자 배치기준·감리 발주방식 판정','현황보고서·업무 문서 자동 작성'],tools:['docs','owner','engineer','cm','site','docgen','report','quote']}
 ];
-var DOCK=['bible.html','물가변동_조정_판정기.html','지연배상금_계산기.html','공사기간_산출_대시보드.html','간단사업비_산출_대시보드.html','표준품셈_검색_대시보드.html','molit-faq/','착공서류_체크리스트.html'];
-var EXTRA={'bible.html':['업무 치트키','학교시설 업무 사전','book']};
-var FLOWS=[
- ['워크플로우_통합보드.html','통합 보드','board'],['워크플로우_전주기_대시보드.html','기획부터 준공까지','route'],
- ['워크플로우_설계변경_대시보드.html','설계변경·계약금액 조정','refresh'],['워크플로우_공기연장_대시보드.html','공기연장·간접비','hourglass'],
- ['워크플로우_감리방식_대시보드.html','감리·건설사업관리 방식','eye'],['워크플로우_인허가_대시보드.html','학교시설 인허가','gov'],
- ['워크플로우_안전사고_대시보드.html','공사 중 안전사고 대응','alert'],['워크플로우_도시계획_대시보드.html','도시·군관리계획 결정','map'],
- ['워크플로우_환경영향평가_대시보드.html','환경영향평가 협의','leaf'],['워크플로우_엔지니어링평가_대시보드.html','엔지니어링·시공 평가','chart']
-];
-function u(f){return BASE+encodeURI(f)}
-function byFile(f){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i][1]===f)return TOOLS[i]}
-function tile(href,name,icon,title,badge){
-  return '<a class="app" href="'+href+'" target="_blank" rel="noopener" title="'+(title||name)+(badge?' · 검증 중':'')+' (새 창)"><span class="ico">'+ic(icon)+(badge?'<span class="badge" aria-label="검증 중"></span>':'')+'</span><b>'+name+'</b></a>';
+var GROUPS=[['계약·정산',['es','delay','indirect','extend','pay','cancel','sub','pile']],['사업비·예산',['budget','budget2','design','rough','simple']],['공사기간',['period','weather']],['단가·검색',['pumsem','ilwi','price','pps','faq']],['발주·현장',['docs','owner','engineer','cm','site']],['문서·현황',['docgen','report','quote']]];
+
+function chip(k){var t=T[k];return '<a class="'+(t[3]?'beta':'')+'" href="'+u(t[0])+'" target="_blank" rel="noopener" title="'+t[2]+(t[3]?' · 검증 중':'')+' (새 창)">'+t[1]+'</a>'}
+function renderWorks(){
+  document.getElementById('worksGrid').innerHTML=WORKS.map(function(w){
+    var h='<article class="work'+(w.wide?' wide':'')+'" id="'+w.id+'"><div class="top"><span class="ico">'+ic(w.icon)+'</span><div><span class="kind">'+w.kind+'</span><h3>'+w.title+'</h3></div></div>'+
+      '<p class="desc">'+w.desc+'</p><ul>'+w.pts.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>';
+    if(w.tools)h+='<div class="chips">'+w.tools.map(chip).join('')+'</div>';
+    if(w.url)h+='<div class="url"><code>'+w.url+'</code><button class="btn" type="button" onclick="copy(this)">주소 복사</button></div><p class="howto">claude.ai 설정 → 커넥터 → 사용자 지정 커넥터 추가 → 주소 붙여 넣기</p>';
+    if(w.open)h+='<div class="actions"><a class="btn btn-primary" href="'+u(T[w.open][0])+'" target="_blank" rel="noopener">치트키 열기</a><a class="btn btn-secondary" href="'+u(T.faq[0])+'" target="_blank" rel="noopener">질의회신 검색</a></div>';
+    return h+'</article>';
+  }).join('');
 }
-function toolTile(t){return tile(u(t[1]),t[2],t[5],t[2]+' — '+t[3],t[4])}
-var cur='all';
-function renderDock(){document.getElementById('dock').innerHTML=DOCK.map(function(f){if(EXTRA[f]){var e=EXTRA[f];return tile(u(f),e[0],e[2],e[1])}return toolTile(byFile(f))}).join('')}
-function renderTabs(){
-  var el=document.getElementById('tabs');
-  el.innerHTML=CATS.map(function(c){return '<button type="button" role="tab" data-id="'+c.id+'" aria-selected="'+(cur===c.id)+'">'+c.name+'</button>'}).join('');
-  Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){cur=b.dataset.id;renderTabs();renderCats()}});
+function renderGroups(){
+  document.getElementById('groups').innerHTML=GROUPS.map(function(g){return '<div class="group"><h4>'+g[0]+'</h4>'+g[1].map(function(k){var t=T[k];
+    return '<a href="'+u(t[0])+'" target="_blank" rel="noopener">'+t[1]+(t[3]?'<span class="dot" title="검증 중"></span>':'')+'</a>'}).join('')+'</div>'}).join('');
 }
-function renderCats(){
-  var q=document.getElementById('q').value.trim().toLowerCase(),total=0,h='';
-  CATS.slice(1).forEach(function(c){
-    if(cur!=='all'&&cur!==c.id)return;
-    var list=TOOLS.filter(function(t){return t[0]===c.id&&(!q||(t[2]+' '+t[3]+' '+c.name).toLowerCase().indexOf(q)>=0)});
-    if(!list.length)return;total+=list.length;
-    h+='<div class="cat"><h3>'+c.name+'<span>'+list.length+'</span></h3><div class="apps">'+list.map(toolTile).join('')+'</div></div>';
-  });
-  document.getElementById('cats').innerHTML=h||'<p class="empty">「'+q+'」에 맞는 도구가 없어요. 다른 말로 찾거나 <a href="'+BASE+'bible.html" target="_blank" rel="noopener">업무 치트키</a>에서 찾아보세요.</p>';
-  document.getElementById('cnt').textContent=total+'개';
+function renderSide(){
+  document.getElementById('sideWorks').innerHTML=WORKS.map(function(w){return '<a href="#'+w.id+'" data-sec="'+w.id+'" onclick="side(false)">'+ic(w.icon)+w.title+'</a>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ic]'),function(e){e.outerHTML=ic(e.dataset.ic)});
 }
-function renderFlows(){document.getElementById('flowApps').innerHTML=FLOWS.map(function(f){return tile(u(f[0]),f[1],f[2])}).join('')}
-function renderCardIcons(){Array.prototype.forEach.call(document.querySelectorAll('.card .ico[data-i]'),function(e){e.innerHTML=ic(e.dataset.i)})}
-function go(){cur='all';renderTabs();renderCats();document.getElementById('tools').scrollIntoView({behavior:'smooth'})}
-function kw(w){document.getElementById('q').value=w;go()}
-function goHome(e){if(e)e.preventDefault();document.getElementById('q').value='';cur='all';renderTabs();renderCats();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}
+function search(){
+  var q=document.getElementById('q').value.trim().toLowerCase(),box=document.getElementById('results');
+  if(!q){box.classList.remove('on');box.innerHTML='';return}
+  var hit=Object.keys(T).filter(function(k){return (T[k][1]+' '+T[k][2]).toLowerCase().indexOf(q)>=0});
+  box.innerHTML='<div class="sh"><h2>「'+q+'」 찾은 도구 '+hit.length+'개</h2></div>'+(hit.length?'<div class="list">'+hit.map(function(k){var t=T[k];return '<a href="'+u(t[0])+'" target="_blank" rel="noopener"><b>'+t[1]+'</b><span>'+t[2]+(t[3]?' · 검증 중':'')+'</span></a>'}).join('')+'</div>':'<p class="none">맞는 도구가 없어요. 다른 말로 찾거나 아래 「내가 만든 것」을 둘러보세요.</p>');
+  box.classList.add('on');
+}
+document.getElementById('q').addEventListener('input',search);
+document.querySelector('.search').addEventListener('submit',function(){search();document.getElementById('works').scrollIntoView({behavior:'smooth'})});
+function openAll(){document.getElementById('all').open=true;side(false)}
+function side(o){document.getElementById('side').classList.toggle('open',o);document.getElementById('scrim').classList.toggle('open',o)}
+function goHome(e){if(e)e.preventDefault();document.getElementById('q').value='';search();side(false);window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}
+function markSide(){
+  var ids=['all'].concat(WORKS.map(function(w){return w.id}).reverse()),y=window.scrollY+140,act='top';
+  for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.getBoundingClientRect().top+window.scrollY<=y){act=ids[i];break}}
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)act='all';
+  Array.prototype.forEach.call(document.querySelectorAll('.side [data-sec]'),function(a){a.classList.toggle('on',a.dataset.sec===act)});
+  document.getElementById('fab').classList.toggle('on',window.scrollY>400);
+}
+window.addEventListener('scroll',markSide,{passive:true});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')side(false)});
 var fsLevel=2;
 function fs(d){fsLevel=Math.max(1,Math.min(5,fsLevel+d));var h=document.documentElement;h.className=h.className.replace(/\bfs\d\b/g,'').trim();if(fsLevel!==2)h.classList.add('fs'+fsLevel);try{localStorage.setItem('hubFs',fsLevel)}catch(e){}}
 try{var s=+localStorage.getItem('hubFs');if(s>=1&&s<=5){fs(s-2)}}catch(e){}
@@ -329,10 +358,7 @@ function copy(btn){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
   function fb(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){toast('주소를 직접 선택해 복사해 주세요')}}
 }
-var fab=document.getElementById('fab');
-window.addEventListener('scroll',function(){fab.classList.toggle('on',window.scrollY>400)},{passive:true});
-document.getElementById('q').addEventListener('input',function(){cur='all';renderTabs();renderCats()});
-renderDock();renderTabs();renderCats();renderFlows();renderCardIcons();
+renderWorks();renderGroups();renderSide();markSide();
 </script>
 </body>
 </html>
