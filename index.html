@@ -4,357 +4,317 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>학교시설 미니허브 — 현장에서 바로 쓰는 업무 도구</title>
-<meta name="description" content="학교시설 업무 치트키·계산기·업무 흐름도·AI 연결(MCP)을 한곳에 모은 도구 포털 (개인 제작 업무 참고용)">
+<meta name="description" content="학교시설 업무 치트키·계산기·업무 흐름도·AI 연결(MCP)을 앱처럼 한 화면에 모은 도구 포털 (개인 제작 업무 참고용)">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* ── KRDS / 정부24 디자인 토큰 ── */
+/* ── 디자인 토큰 (light 가이드: 빨강 주색 · 흰 바탕 · 8px 모서리) ── */
 :root{
-  --color-primary-50:#ECF2FE;--color-primary-100:#D8E5FD;--color-primary-200:#B1CEFB;--color-primary-500:#256EF4;--color-primary-600:#0B50D0;--color-primary-700:#083891;
-  --color-ai-green:#0FB87D;--gradient-ai:linear-gradient(102deg,#0FB87D 10.14%,#256EF4 89.86%);
-  --color-brand-navy:#003963;
-  --color-secondary-50:#EEF2F7;--color-secondary-500:#346FB2;--color-secondary-700:#063A74;--color-secondary-800:#052B57;
-  --color-point-500:#D63D4A;
-  --color-neutral-50:#F4F5F6;--color-neutral-100:#E6E8EA;--color-neutral-200:#CDD1D5;--color-neutral-300:#B1B8BE;--color-neutral-500:#6D7882;--color-neutral-700:#464C53;--color-neutral-900:#1E2124;
-  --color-success-bg:#EAF6EC;--color-success-fg:#267337;--color-warning-bg:#FFF3DB;--color-warning-fg:#8A5C00;--color-info-bg:#E7F4FE;--color-info-fg:#096AB3;
-  --bg-base:#FFFFFF;--bg-subtle:#F4F5F6;--bg-elevated:#FFFFFF;
-  --text-primary:#1E2124;--text-secondary:#464C53;--text-tertiary:#6D7882;--text-on-primary:#FFFFFF;--text-disabled:#8A949E;
-  --border-default:#B1B8BE;--border-subtle:#CDD1D5;--border-strong:#58616A;--border-focus:#256EF4;
-  --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;--radius-full:9999px;
-  --shadow-sm:0 2px 8px 0 rgba(0,0,0,.04);--shadow-md:0 6px 8px 0 rgba(37,110,244,.10);--shadow-lg:0 16px 24px 0 rgba(0,0,0,.12);
-  --duration-fast:150ms;--duration-base:300ms;--ease-in-out:ease-in-out;
+  --color-primary-50:#FDE6E7;--color-primary-100:#FCCCD0;--color-primary-500:#E60012;--color-primary-600:#AC000D;--color-primary-700:#87000A;
+  --color-secondary-100:#BDC3E8;--color-secondary-500:#3946A0;--color-secondary-600:#2A3477;
+  --color-neutral-50:#F8F8F8;--color-neutral-100:#EFEFEF;--color-neutral-200:#DADADA;--color-neutral-300:#C8C8C8;--color-neutral-400:#969696;--color-neutral-500:#727272;--color-neutral-700:#484848;--color-neutral-900:#242424;
+  --color-success-bg:#E1F7D6;--color-success-fg:#2D8513;--color-warning-bg:#FFFBB1;--color-info-bg:#E8EBFC;--color-info-fg:#3946A0;
+  --bg-base:#FFFFFF;--bg-subtle:#F8F8F8;--text-primary:#484848;--text-secondary:#727272;--text-on-primary:#FFFFFF;
+  --border-default:#DADADA;--border-subtle:#EFEFEF;--border-strong:#969696;--border-focus:#3946A0;--text-link:#E60012;
+  --bg-brand-subtle:#FDE6E7;--text-brand-subtle:#AC000D;
+  --space-xs:4px;--space-sm:8px;--space-md:16px;--space-lg:24px;--space-xl:32px;--space-2xl:48px;
+  --radius-sm:6px;--radius-md:8px;--radius-lg:16px;--radius-full:999px;
+  --shadow-sm:0 4px 6px rgba(0,0,0,.1);--shadow-md:0 5px 16px rgba(0,0,0,.1);--shadow-lg:0 0 24px rgba(0,0,0,.25);
+  --duration-fast:100ms;--duration-base:200ms;--ease-in-out:ease-in-out;
+  --page-slim:1144px;
 }
-html{font-size:10px}
-html.fs1{font-size:9px}html.fs3{font-size:11px}html.fs4{font-size:12px}html.fs5{font-size:13px}
+html{font-size:16px}html.fs1{font-size:14px}html.fs3{font-size:17.5px}html.fs4{font-size:19px}html.fs5{font-size:21px}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg-base);color:var(--text-primary);font-family:"Pretendard GOV","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:1.7rem;line-height:1.5;letter-spacing:-0.01em;word-break:keep-all}
-a{color:inherit}
-.container{max-width:1248px;margin:0 auto;padding:0 24px}
+body{margin:0;background:var(--bg-base);color:var(--text-primary);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;font-weight:400;line-height:1.4;word-break:keep-all}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;color:var(--color-neutral-900)}
+a{color:inherit;text-decoration:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-:focus-visible{outline:2px solid #fff;box-shadow:0 0 0 4px var(--border-focus);border-radius:4px}
-
-/* 안내 띠 */
-.masthead{background:var(--color-secondary-50);font-size:1.5rem;line-height:3.2rem}
-.masthead .container{display:flex;gap:8px;align-items:center}
+:focus-visible{outline:3px solid var(--border-focus);outline-offset:3px}
+.wrap{width:100%;max-width:var(--page-slim);margin:0 auto;padding:0 24px}
 
 /* 헤더 */
-.header{background:#fff;border-bottom:1px solid var(--color-neutral-100);position:sticky;top:0;z-index:30}
-.header__top{display:flex;justify-content:space-between;align-items:center;padding-top:12px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:2.4rem;color:var(--color-brand-navy);text-decoration:none}
-.logo img{width:40px;height:40px;border-radius:10px}
-.logo small{font-size:1.3rem;font-weight:400;color:var(--text-tertiary);display:block;line-height:1.2}
-.util{display:flex;gap:16px;align-items:center;font-size:1.5rem;color:var(--text-secondary)}
-.util .fs{display:flex;align-items:center;gap:4px}
-.util .fs button{min-width:34px;padding:0 6px;white-space:nowrap;height:30px;border:1px solid var(--border-subtle);background:#fff;border-radius:var(--radius-sm);cursor:pointer;font:700 1.4rem/1 inherit;color:var(--text-secondary)}
-.util .fs button:hover{border-color:var(--color-primary-500);color:var(--color-primary-600)}
-.gnb{display:flex;gap:36px;overflow-x:auto}
-.gnb a{font:700 1.9rem/1.5 inherit;color:var(--text-primary);padding:16px 0 14px;border-bottom:2px solid transparent;text-decoration:none;white-space:nowrap}
-.gnb a:hover,.gnb a[aria-current="true"]{color:var(--color-primary-600);border-bottom-color:var(--color-primary-500)}
+.note{background:var(--bg-subtle);border-bottom:1px solid var(--border-subtle);font-size:.75rem;color:var(--text-secondary);text-align:center;padding:6px 16px}
+.header{position:sticky;top:0;z-index:30;height:59px;display:flex;align-items:center;gap:28px;padding-right:20px;background:#fff;border-bottom:1px solid var(--border-default)}
+.brand{display:flex;align-items:center;justify-content:center;gap:8px;min-width:150px;height:59px;padding:0 16px;background:var(--color-primary-500);color:#fff;font-weight:600;font-size:1.05rem;flex:none}
+.brand img{width:28px;height:28px;border-radius:7px;background:#fff}
+.nav{display:flex;align-items:center;gap:22px;overflow-x:auto}
+.nav a{font-size:.875rem;font-weight:600;color:var(--text-primary);white-space:nowrap;padding:6px 0}
+.nav a:hover,.nav a[aria-current="page"]{color:var(--text-link)}
+.home-link{display:inline-flex;align-items:center;gap:4px}
+.fs{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--text-secondary);white-space:nowrap}
+.fs button{min-width:32px;height:30px;padding:0 6px;border:1px solid var(--border-default);border-radius:var(--radius-sm);background:#fff;color:var(--text-primary);font:600 .8rem/1 inherit;cursor:pointer}
+.fs button:hover{border-color:var(--color-primary-500);color:var(--text-link)}
 
-/* 검색 히어로 */
-.hero{background:var(--bg-subtle);padding:56px 24px 44px;text-align:center}
-.hero h1{margin:0 0 10px;font-size:4rem;line-height:1.35;font-weight:700}
-.hero .lead{margin:0 0 28px;color:var(--text-secondary);font-size:1.9rem}
-.g24-search{max-width:588px;margin:0 auto;padding:2px;border-radius:var(--radius-full);background:var(--gradient-ai);box-shadow:var(--shadow-md);text-align:left}
-.g24-search:focus-within{background:var(--color-primary-500)}
-.g24-search__field{display:flex;align-items:center;height:60px;padding:0 8px 0 24px;background:#fff;border-radius:var(--radius-full)}
-.g24-search__field input{flex:1;border:0;background:transparent;font:400 1.7rem/1.5 inherit;color:var(--text-primary);outline:none;min-width:0}
-.g24-search__field input::placeholder{color:var(--text-tertiary)}
-.g24-search__submit{width:44px;height:44px;border-radius:50%;border:0;background:var(--color-primary-500);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
-.keywords{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:1.5rem;color:var(--text-secondary)}
-.keywords button{border:1px solid var(--border-subtle);background:#fff;border-radius:var(--radius-full);padding:4px 12px;cursor:pointer;font:400 1.5rem/1.5 inherit;color:var(--text-secondary)}
-.keywords button:hover{border-color:var(--color-primary-500);color:var(--color-primary-600)}
-
-/* 두 칸: 순위 목록 + 폴더 탭 패널 */
-.wrap2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;padding:48px 0 16px}
-h2{margin:0 0 16px;font-size:2.4rem;line-height:1.5;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-h2 a,h2 span.more{font-size:1.5rem;font-weight:400;color:var(--text-secondary);text-decoration:none}
-.rank{list-style:none;margin:0;padding:0;border-top:2px solid var(--text-primary)}
-.rank li{display:flex;gap:16px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--color-neutral-100)}
-.rank b{width:20px;color:var(--color-primary-500);text-align:center}
-.rank li:nth-child(n+4) b{color:var(--text-tertiary)}
-.rank a{text-decoration:none;flex:1}
-.rank a:hover{color:var(--color-primary-600);text-decoration:underline;text-underline-offset:4px}
-.rank em{font-style:normal;font-size:1.3rem;color:var(--text-tertiary)}
-.panel__tabs{display:flex;gap:2px}
-.panel__tab{display:inline-block;padding:12px 20px 10px;font:700 1.5rem/1 inherit;color:var(--text-tertiary);background:transparent;border:1px solid transparent;border-bottom:0;border-radius:12px 12px 0 0;cursor:pointer}
-.panel__tab[aria-selected="true"]{color:var(--color-primary-600);background:var(--color-info-bg);border-color:var(--color-primary-100)}
-.panel{background:var(--color-info-bg);border:1px solid var(--color-primary-100);border-radius:0 var(--radius-xl) var(--radius-xl) var(--radius-xl);box-shadow:var(--shadow-sm);padding:16px}
-.panel[hidden]{display:none}
-.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.quick a{background:#fff;border-radius:var(--radius-lg);padding:16px;text-decoration:none;display:flex;flex-direction:column;gap:4px;min-height:104px;border:1px solid transparent}
-.quick a:hover{border-color:var(--color-primary-500)}
-.quick strong{font-size:1.7rem}.quick span{font-size:1.5rem;color:var(--text-secondary)}
-.mcpbox{background:#fff;border-radius:var(--radius-lg);padding:16px;margin-bottom:12px}
-.mcpbox strong{font-size:1.7rem;display:flex;align-items:center;gap:8px}
-.mcpbox p{margin:4px 0 10px;font-size:1.5rem;color:var(--text-secondary)}
-.url{display:flex;gap:8px;align-items:center;border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:6px 6px 6px 12px}
-.url code{flex:1;font-size:1.4rem;color:var(--color-primary-700);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.howto{font-size:1.5rem;color:var(--text-secondary);margin:4px 2px 0;padding-left:20px}
-
-/* 버튼·배지 */
-.g24-btn{font:700 1.7rem/1.5 inherit;height:48px;padding:0 20px;border-radius:var(--radius-md);display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background-color var(--duration-base) var(--ease-in-out)}
-.g24-btn--primary{background:var(--color-primary-500);color:#fff}.g24-btn--primary:hover{background:var(--color-primary-600)}
-.g24-btn--secondary{background:var(--color-primary-50);color:var(--color-primary-600);border-color:var(--color-primary-500)}.g24-btn--secondary:hover{background:var(--color-primary-100)}
-.g24-btn--ghost{background:transparent;color:var(--text-primary);border-color:var(--border-strong)}.g24-btn--ghost:hover{background:var(--bg-subtle)}
-.g24-btn--sm{height:36px;padding:0 12px;font-size:1.4rem}
-.g24-badge{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:var(--radius-sm);font:700 1.4rem/1 inherit}
-.g24-badge--subtle{background:var(--color-primary-50);color:var(--color-primary-600)}
-.g24-badge--outline{border:1px solid var(--color-secondary-700);color:var(--color-secondary-800)}
-.g24-badge--warn{background:var(--color-warning-bg);color:var(--color-warning-fg)}
+/* 빨간 무대 */
+.stage{margin-top:24px;border-radius:var(--radius-md);background:var(--color-primary-500);color:#fff;padding:40px 32px 32px;position:relative;overflow:hidden}
+.stage::after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.stage h1{color:#fff;font-size:2.375rem;line-height:1.15;letter-spacing:-1px;margin-bottom:10px;position:relative;z-index:1}
+.stage p{font-size:1rem;opacity:.95;margin-bottom:22px;position:relative;z-index:1}
+.search{position:relative;z-index:1;display:flex;align-items:center;max-width:560px;height:52px;background:#fff;border-radius:var(--radius-full);padding:0 6px 0 20px;box-shadow:var(--shadow-sm)}
+.search input{flex:1;min-width:0;border:0;outline:none;background:transparent;font:400 1rem/1.4 inherit;color:var(--color-neutral-900)}
+.search input::placeholder{color:var(--text-secondary)}
+.search button{width:40px;height:40px;border-radius:50%;border:0;background:var(--color-primary-500);color:#fff;cursor:pointer;display:grid;place-items:center;flex:none}
+.search button:hover{background:var(--color-primary-600)}
+.chips{position:relative;z-index:1;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:var(--radius-full);padding:5px 12px;font:600 .8125rem/1.4 inherit;cursor:pointer}
+.chips button:hover{background:#fff;color:var(--color-primary-600)}
 
 /* 섹션 */
-.section{padding:40px 0 8px}
-.sec-desc{margin:-8px 0 20px;color:var(--text-secondary);font-size:1.5rem}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;border-bottom:1px solid var(--color-neutral-100)}
-.tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:10px 6px;margin-right:14px;font:700 1.7rem/1.5 inherit;color:var(--text-tertiary);cursor:pointer}
-.tabs button[aria-selected="true"]{color:var(--color-primary-600);border-bottom-color:var(--color-primary-500)}
-.tabs button span{font-weight:400;font-size:1.4rem;margin-left:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-.g24-card{background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:20px 24px;text-decoration:none;display:flex;flex-direction:column;gap:8px;transition:border-color var(--duration-fast)}
-.g24-card:hover{border-color:var(--color-primary-500)}
-.g24-card h3{margin:0;font-size:1.9rem;line-height:1.5}
-.g24-card p{margin:0;font-size:1.5rem;color:var(--text-secondary);flex:1}
-.g24-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:12px;border-top:1px solid var(--color-neutral-100);font-size:1.4rem;color:var(--text-tertiary)}
-.g24-card .meta b{color:var(--color-primary-600)}
-.badges{display:flex;gap:6px;flex-wrap:wrap}
-.empty{color:var(--text-tertiary);padding:24px 0}
-.notice{display:flex;gap:10px;align-items:flex-start;background:var(--color-warning-bg);color:var(--color-warning-fg);border-radius:var(--radius-md);padding:14px 16px;margin-top:20px;font-size:1.5rem}
+.section{border-top:1px solid var(--border-default);margin-top:32px;padding-top:28px}
+.section:first-of-type{border-top:0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+.sh h2{font-size:1.5rem}
+.sh span{font-size:.875rem;color:var(--text-secondary)}
+.sh a{font-size:.875rem;font-weight:600;color:var(--text-link)}
 
-/* 바로가기 사이트 */
-.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-.links a{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border-subtle);border-radius:var(--radius-lg);padding:14px 16px;text-decoration:none}
-.links a:hover{border-color:var(--color-primary-500)}
-.links strong{display:block;font-size:1.7rem}.links span{font-size:1.4rem;color:var(--text-tertiary)}
-.ico-new{flex:none;color:var(--text-tertiary)}
+/* 앱 아이콘 타일 */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:20px 12px}
+.app{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:10px 4px;border-radius:var(--radius-md);transition:background var(--duration-base) var(--ease-in-out)}
+.app:hover{background:var(--bg-subtle)}
+.app:active{transform:scale(.99)}
+.ico{position:relative;width:68px;height:68px;border-radius:var(--radius-lg);display:grid;place-items:center;font-size:2rem;background:var(--tint);border:1px solid rgba(0,0,0,.04);box-shadow:0 2px 4px rgba(0,0,0,.06)}
+.app:hover .ico{box-shadow:var(--shadow-md)}
+.app b{font-size:.875rem;font-weight:600;color:var(--color-neutral-900);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.dot{position:absolute;top:-5px;right:-7px;background:#fff;color:var(--color-primary-600);border:1px solid var(--color-primary-500);border-radius:var(--radius-full);font-size:.625rem;font-weight:700;padding:1px 5px;line-height:1.4}
+.dock{background:var(--bg-subtle);border:1px solid var(--border-subtle);border-radius:var(--radius-md);padding:18px 14px}
+.dock .ico{width:76px;height:76px;font-size:2.3rem}
+.empty{color:var(--text-secondary);padding:12px 0}
+
+/* 분야 탭 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{border:1px solid var(--border-default);background:#fff;color:var(--text-primary);border-radius:var(--radius-full);padding:7px 14px;font:600 .875rem/1.4 inherit;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--color-primary-500);border-color:var(--color-primary-500);color:#fff}
+.cat{margin-bottom:26px}
+.cat h3{font-size:1.125rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cat h3 i{width:10px;height:10px;border-radius:3px;background:var(--tintStrong);display:inline-block}
+
+/* AI 연결 카드 */
+.mcp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{border:1px solid var(--border-default);border-radius:var(--radius-md);padding:20px;background:#fff}
+.card.featured{border-color:var(--color-primary-500);background:var(--bg-brand-subtle)}
+.card h3{font-size:1.125rem;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.card p{font-size:.875rem;margin-bottom:14px}
+.tag{display:inline-flex;padding:2px 8px;border-radius:var(--radius-sm);background:var(--color-primary-500);color:#fff;font-size:.75rem;font-weight:600}
+.url{display:flex;align-items:center;gap:8px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:#fff;padding:6px 6px 6px 12px}
+.url code{flex:1;font-size:.8125rem;color:var(--color-neutral-900);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 14px;border:1px solid transparent;border-radius:var(--radius-md);background:var(--color-primary-500);color:#fff;font:600 .875rem/1.4 inherit;cursor:pointer;transition:background var(--duration-base) var(--ease-in-out)}
+.btn:hover{background:var(--color-primary-600)}.btn:active{background:var(--color-primary-700);transform:scale(.99)}
+.howto{margin-top:16px;font-size:.875rem;color:var(--text-primary)}
+.howto ol{margin:6px 0 0;padding-left:20px}
+
+/* 알림 */
+.warn{display:flex;gap:10px;background:var(--color-warning-bg);border-radius:var(--radius-md);padding:12px 16px;font-size:.875rem;color:var(--color-neutral-900);margin-top:4px}
 
 /* 푸터 */
-.footer{margin-top:56px;background:var(--bg-subtle);border-top:1px solid var(--color-neutral-100);padding:32px 0 40px;font-size:1.5rem;color:var(--text-secondary)}
-.footer strong{color:var(--text-primary)}
-.footer a{color:var(--color-primary-600)}
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--text-primary);color:#fff;border-radius:var(--radius-full);padding:10px 20px;font-size:1.5rem;opacity:0;transition:opacity var(--duration-base);pointer-events:none;z-index:50}
+.footer{margin-top:48px;background:var(--color-primary-500);color:#fff}
+.footer .wrap{padding-top:24px;padding-bottom:28px;font-size:.8125rem;line-height:1.8}
+.footer b{font-size:.9375rem}
+.footer a{text-decoration:underline;text-underline-offset:3px}
+
+/* 떠 있는 홈 버튼 */
+.fab{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:58px;height:58px;border-radius:50%;background:var(--color-primary-500);color:#fff;font-size:.6875rem;font-weight:600;box-shadow:var(--shadow-md);border:0;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity var(--duration-base),transform var(--duration-base)}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
+.fab:hover{background:var(--color-primary-600)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--color-neutral-900);color:#fff;border-radius:var(--radius-full);padding:10px 18px;font-size:.875rem;opacity:0;transition:opacity var(--duration-base);pointer-events:none;z-index:50}
 .toast.on{opacity:1}
 
-@media (max-width:1024px){.hero h1{font-size:2.8rem}}
-@media (max-width:768px){
-  .container{padding:0 16px}.hero{padding:40px 16px 32px}
-  .util .fs span{display:none}.gnb{gap:22px}.gnb a{font-size:1.7rem}
-  .wrap2{grid-template-columns:1fr}.quick{grid-template-columns:1fr}
-  h2{font-size:2.2rem}
+@media (max-width:639px){
+  .wrap{padding:0 16px}
+  .header{gap:14px;padding-right:12px}
+  .brand{min-width:0;padding:0 12px}.brand span{display:none}
+  .nav{gap:14px}.fs span{display:none}
+  .stage{padding:28px 18px 22px}.stage h1{font-size:1.75rem}
+  .apps{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px}
+  .ico{width:56px;height:56px;font-size:1.65rem;border-radius:14px}
+  .dock .ico{width:58px;height:58px;font-size:1.75rem}
+  .app b{font-size:.75rem}
+  .sh h2{font-size:1.3rem}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="masthead" role="note"><div class="container">
-  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="var(--color-secondary-500)" stroke-width="1.5"/><path d="M5 8.2l2 2 4-4" fill="none" stroke="var(--color-secondary-500)" stroke-width="1.5" stroke-linecap="round"/></svg>
-  <span>학교시설 업무 담당자가 직접 만든 업무 참고용 도구 모음입니다. 공식 누리집이 아니며 개인정보를 수집하지 않아요.</span>
-</div></div>
+<div class="note">학교시설 업무 담당자가 직접 만든 업무 참고용 도구 모음입니다 · 공식 누리집이 아니며 개인정보를 수집하지 않아요</div>
 
-<header class="header">
-  <div class="container header__top">
-    <a class="logo" href="#top"><img src="icon.png" alt=""><span>학교시설 미니허브<small>현장에서 바로 쓰는 업무 도구</small></span></a>
-    <div class="util">
-      <div class="fs" aria-label="화면크기"><span>화면크기</span><button type="button" onclick="fs(-1)" aria-label="글자 작게">가−</button><button type="button" onclick="fs(1)" aria-label="글자 크게">가+</button></div>
-    </div>
-  </div>
-  <nav class="container gnb" aria-label="주 메뉴">
-    <a href="https://seum8660.github.io/school_bible/bible.html">업무 치트키</a>
+<header class="header" id="top">
+  <a class="brand" href="#home" onclick="goHome(event)" aria-label="미니허브 홈"><img src="icon.png" alt=""><span>미니허브</span></a>
+  <nav class="nav" aria-label="주 메뉴">
+    <a class="home-link" href="#home" onclick="goHome(event)" aria-current="page">🏠 홈</a>
     <a href="#tools">업무 도구</a>
     <a href="#flows">업무 흐름도</a>
-    <a href="https://seum8660.github.io/school_bible/molit-faq/">질의회신 검색</a>
     <a href="#ai">AI 연결</a>
     <a href="#links">관련 사이트</a>
   </nav>
+  <div class="fs" aria-label="화면크기"><span>화면크기</span><button type="button" onclick="fs(-1)" aria-label="글자 작게">가−</button><button type="button" onclick="fs(1)" aria-label="글자 크게">가+</button></div>
 </header>
 
-<main id="top">
-<section class="hero">
-  <h1>학교시설 업무,<br>이제 한 곳에서 찾아보세요</h1>
-  <p class="lead">계산기 · 판정기 · 업무 흐름도 · 질의회신까지 바로 열 수 있어요</p>
-  <form class="g24-search" role="search" onsubmit="go();return false">
-    <div class="g24-search__field">
-      <label for="q" class="sr">도구 검색</label>
+<main class="wrap" id="home">
+  <section class="stage" aria-labelledby="h1">
+    <h1 id="h1">학교시설 업무,<br>한 화면에서 바로.</h1>
+    <p>계산기 · 판정기 · 업무 흐름도 · 질의회신을 앱처럼 눌러서 열어 보세요.</p>
+    <form class="search" role="search" onsubmit="go();return false">
+      <label for="q" class="sr">도구 찾기</label>
       <input id="q" type="search" placeholder="무엇을 계산하거나 확인해야 하나요? 예) 지연배상금">
-      <button class="g24-search__submit" type="submit" aria-label="검색">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      </button>
-    </div>
-  </form>
-  <div class="keywords"><span>자주 찾는 말</span>
-    <button type="button" onclick="kw('물가변동')">물가변동</button><button type="button" onclick="kw('공사기간')">공사기간</button><button type="button" onclick="kw('설계용역비')">설계용역비</button><button type="button" onclick="kw('표준품셈')">표준품셈</button><button type="button" onclick="kw('체크리스트')">체크리스트</button>
-  </div>
-</section>
-
-<div class="container wrap2">
-  <section aria-labelledby="h-often">
-    <h2 id="h-often">먼저 써 보세요 <a href="#tools">전체보기 ›</a></h2>
-    <ol class="rank" id="rank"></ol>
+      <button type="submit" aria-label="찾기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    </form>
+    <div class="chips"><button type="button" onclick="kw('물가변동')">물가변동</button><button type="button" onclick="kw('공사기간')">공사기간</button><button type="button" onclick="kw('설계용역비')">설계용역비</button><button type="button" onclick="kw('표준품셈')">표준품셈</button><button type="button" onclick="kw('체크리스트')">체크리스트</button></div>
   </section>
 
-  <section id="ai" aria-label="바로가기와 AI 연결">
-    <div class="panel__tabs" role="tablist">
-      <button class="panel__tab" role="tab" aria-selected="true" aria-controls="p1" id="t1" onclick="tab(1)">치트키 바로가기</button>
-      <button class="panel__tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" onclick="tab(2)">AI 연결(MCP)</button>
-    </div>
-    <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
-      <div class="quick">
-        <a href="https://seum8660.github.io/school_bible/bible.html"><strong>📘 업무 치트키</strong><span>업무 68개를 선배에게 묻듯 쉽게 찾아볼 수 있어요</span></a>
-        <a href="https://seum8660.github.io/school_bible/워크플로우_통합보드.html"><strong>🔀 업무 흐름 보드</strong><span>누가·언제·무슨 근거로 하는지 26종을 한눈에 볼 수 있어요</span></a>
-        <a href="https://seum8660.github.io/school_bible/molit-faq/"><strong>💬 질의회신 검색</strong><span>국토부·국민신문고 회신 15,070건을 찾을 수 있어요</span></a>
-        <a href="https://seum8660.github.io/school_bible/착공서류_체크리스트.html"><strong>✅ 제출서류 체크리스트</strong><span>계약·착공·준공·청구 서류를 빠짐없이 챙길 수 있어요</span></a>
-      </div>
-    </div>
-    <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-      <div class="mcpbox">
-        <strong>🏫 전남시설 MCP <span class="g24-badge g24-badge--subtle">추천</span></strong>
-        <p>Claude에 연결하면 치트키·질의회신에서 근거를 찾아 답해드려요.</p>
-        <div class="url"><code>https://jeonnam-sisul-mcp.fly.dev/mcp</code><button class="g24-btn g24-btn--secondary g24-btn--sm" type="button" onclick="copy(this)">복사</button></div>
-      </div>
-      <div class="mcpbox">
-        <strong>📏 표준품셈 MCP</strong>
-        <p>2026 건설공사 표준품셈 항목과 본문을 찾아드려요.</p>
-        <div class="url"><code>https://pyojunpumsem-mcp.fly.dev/mcp</code><button class="g24-btn g24-btn--secondary g24-btn--sm" type="button" onclick="copy(this)">복사</button></div>
-      </div>
-      <ol class="howto"><li>claude.ai → 설정 → 커넥터 → 사용자 지정 커넥터 추가</li><li>위 주소를 붙여 넣고 추가 (Claude 유료 요금제)</li><li>새 채팅에서 「치트키 목차 보여줘」</li></ol>
-    </div>
+  <section class="section" aria-labelledby="h-dock">
+    <div class="sh"><h2 id="h-dock">자주 쓰는 도구</h2><span>누르면 새 창으로 열려요</span></div>
+    <div class="apps dock" id="dock"></div>
   </section>
-</div>
 
-<section class="container section" id="tools" aria-labelledby="h-tools">
-  <h2 id="h-tools">업무 도구 <span class="more" id="cnt"></span></h2>
-  <p class="sec-desc">분야를 고르거나 위 검색창에 하려는 일을 적어 보세요. 누르면 새 창으로 열려요.</p>
-  <div class="tabs" role="tablist" id="tabs"></div>
-  <div class="grid" id="grid"></div>
-  <div class="notice" role="note"><span aria-hidden="true">⚠️</span><span>「검증 중」 도구의 결과는 참고용이에요. 실제 집행은 계약서·관계 법령·집행기준으로 다시 확인해 주세요.</span></div>
-</section>
+  <section class="section" id="tools" aria-labelledby="h-tools">
+    <div class="sh"><h2 id="h-tools">업무 도구</h2><span id="cnt"></span></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="cats"></div>
+    <div class="warn" role="note"><span aria-hidden="true">⚠️</span><span>「검증」 표시가 붙은 도구는 검증 중이에요. 결과는 참고용으로만 쓰시고 실제 집행은 계약서·관계 법령·집행기준으로 다시 확인해 주세요.</span></div>
+  </section>
 
-<section class="container section" id="flows" aria-labelledby="h-flows">
-  <h2 id="h-flows">업무 흐름도 <a href="https://seum8660.github.io/school_bible/워크플로우_통합보드.html">통합 보드 ›</a></h2>
-  <p class="sec-desc">업무마다 누가, 어떤 순서로, 무슨 근거로 하는지 볼 수 있어요.</p>
-  <div class="grid" id="flowGrid"></div>
-</section>
+  <section class="section" id="flows" aria-labelledby="h-flows">
+    <div class="sh"><h2 id="h-flows">업무 흐름도</h2><a href="https://seum8660.github.io/school_bible/워크플로우_통합보드.html" target="_blank" rel="noopener">통합 보드 ›</a></div>
+    <div class="apps" id="flowApps"></div>
+  </section>
 
-<section class="container section" id="links" aria-labelledby="h-links">
-  <h2 id="h-links">관련 사이트</h2>
-  <div class="links" id="linkGrid"></div>
-</section>
+  <section class="section" id="ai" aria-labelledby="h-ai">
+    <div class="sh"><h2 id="h-ai">AI 연결 (MCP)</h2><span>Claude에 주소 한 줄만 등록하면 돼요</span></div>
+    <div class="mcp">
+      <div class="card featured">
+        <h3>🏫 전남시설 MCP <span class="tag">추천</span></h3>
+        <p>치트키 책·매뉴얼 요약·업무 흐름·질의회신 15,070건에서 근거를 찾아 답해 드려요.</p>
+        <div class="url"><code>https://jeonnam-sisul-mcp.fly.dev/mcp</code><button class="btn" type="button" onclick="copy(this)">복사</button></div>
+      </div>
+      <div class="card">
+        <h3>📏 표준품셈 MCP</h3>
+        <p>2026 건설공사 표준품셈 항목과 본문을 찾아 드려요.</p>
+        <div class="url"><code>https://pyojunpumsem-mcp.fly.dev/mcp</code><button class="btn" type="button" onclick="copy(this)">복사</button></div>
+      </div>
+    </div>
+    <div class="howto"><b>연결 방법</b><ol><li>claude.ai → 설정 → 커넥터 → 사용자 지정 커넥터 추가</li><li>위 주소를 붙여 넣고 추가 (Claude 유료 요금제)</li><li>새 채팅에서 「치트키 목차 보여줘」라고 물어보세요</li></ol></div>
+  </section>
+
+  <section class="section" id="links" aria-labelledby="h-links">
+    <div class="sh"><h2 id="h-links">관련 사이트</h2><span>업무 중 자주 여는 공식 사이트</span></div>
+    <div class="apps" id="linkApps"></div>
+  </section>
 </main>
 
-<footer class="footer"><div class="container">
-  <strong>학교시설 미니허브</strong> · 만든 사람 승민(미니) · 전라남도교육청 교육시설과<br>
-  자료는 업무 참고용 해설입니다. 법령은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> 현행 원문을, 질의회신은 법적 구속력이 없음을 확인해 주세요.<br>
-  의견·오류 제보: <a href="https://github.com/seum8660/seum8660.github.io/issues" target="_blank" rel="noopener">GitHub 의견 남기기</a> · 이 사이트는 개인정보와 방문 기록을 수집하지 않아요.
+<footer class="footer"><div class="wrap">
+  <b>학교시설 미니허브</b> · 만든 사람 승민(미니) · 전라남도교육청 교육시설과<br>
+  자료는 업무 참고용 해설입니다. 법령은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> 현행 원문을 확인하고, 질의회신은 법적 구속력이 없음을 유의해 주세요.<br>
+  의견·오류 제보: <a href="https://github.com/seum8660/seum8660.github.io/issues" target="_blank" rel="noopener">GitHub 의견 남기기</a> · 개인정보와 방문 기록을 수집하지 않아요.
 </div></footer>
+
+<button class="fab" id="fab" type="button" onclick="goHome(event)" aria-label="홈으로"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>홈</button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
 var BASE='https://seum8660.github.io/school_bible/';
 var CATS=[
-  {id:'all',name:'전체'},{id:'budget',name:'사업비·예산'},{id:'design',name:'설계·발주'},
-  {id:'contract',name:'계약·정산'},{id:'site',name:'공사·현장'},{id:'price',name:'단가·검색'},{id:'doc',name:'문서·현황'}
+  {id:'all',name:'전체'},
+  {id:'budget',name:'사업비·예산',tint:'#FDE6E7',strong:'#E60012'},
+  {id:'design',name:'설계·발주',tint:'#E8EBFC',strong:'#3946A0'},
+  {id:'contract',name:'계약·정산',tint:'#FFF4CC',strong:'#BEA000'},
+  {id:'site',name:'공사·현장',tint:'#E1F7D6',strong:'#2D8513'},
+  {id:'price',name:'단가·검색',tint:'#E6F4FA',strong:'#1E7FA8'},
+  {id:'doc',name:'문서·현황',tint:'#EFEFEF',strong:'#727272'}
 ];
-// [분류, 파일, 이름, 한 줄 설명, 검증중]
+// [분류, 파일, 이름, 설명, 검증중, 아이콘]
 var TOOLS=[
- ['budget','간단사업비_산출_대시보드.html','간단 사업비 산출','공사비를 넣으면 설계비·감리비·부대비를 한 번에 계산할 수 있어요'],
- ['budget','사업비_산출_대시보드.html','사업비 산출','사업 전체 비용 구성을 항목별로 산출할 수 있어요'],
- ['budget','설계용역비_산출_대시보드.html','설계용역비 산출','건축사 업무대가 요율로 설계용역비를 계산할 수 있어요'],
- ['budget','추산이_개략공사비_대시보드.html','추산이 — 개략공사비 추산','규모·용도로 개략 공사비를 빠르게 추산할 수 있어요'],
- ['budget','간단내역서_산출_대시보드.html','간단 내역서 산출','소규모 공사 내역서를 손쉽게 만들 수 있어요'],
- ['design','공사기간_산출_대시보드.html','공사기간 산정 검토','적정 공사기간 가이드라인으로 공기를 산정·검토할 수 있어요'],
- ['design','기상데이터_체크.html','기상데이터 체크','공사기간 산정에 쓰는 지역별 비작업일수를 확인할 수 있어요'],
- ['design','감리발주_방식_대시보드.html','감리 발주방식 판단','공사 규모로 감리·감독 발주방식을 판정할 수 있어요'],
- ['design','현장기술자_배치기준_판정기.html','현장기술자 배치기준 판정기','공사금액별 현장 배치 기술인 기준을 판정할 수 있어요'],
- ['design','발주자_체크리스트.html','발주자 의무 체크리스트','학교시설사업 발주자 의무를 단계별로 점검할 수 있어요'],
- ['contract','물가변동_조정_판정기.html','물가변동 조정 판정기','물가변동(ES) 조정 요건을 판정하고 조정금액을 계산할 수 있어요',1],
- ['contract','지연배상금_계산기.html','지연배상금 계산기','지체일수와 지연배상금·한도를 계산할 수 있어요',1],
- ['contract','공기연장_간접비_산정기.html','공기연장 간접비 산정기','공기연장에 따른 간접공사비를 산정할 수 있어요'],
- ['contract','공사기간_연장_검토.html','공사기간 연장 검토','연장 사유와 기간이 적정한지 검토할 수 있어요',1],
- ['contract','선금기성금준공금 정산기.html','공사계약지급 보고서','선금·기성금·준공금 지급과 정산을 한곳에서 관리할 수 있어요'],
- ['contract','계약_해제해지_정산기.html','계약 해제·해지 정산기','타절 때 기성 정산과 보증금 처리를 계산할 수 있어요',1],
- ['contract','하도급_적정성_심사_계산기.html','하도급 적정성 심사 계산기','하도급 심사 세부기준으로 점수를 계산할 수 있어요'],
- ['contract','파일공사_정산검토_대시보드.html','파일공사 정산 검토','파일 시공 물량과 정산 내역을 검토할 수 있어요'],
- ['site','공사현장_관리.html','공사현장 관리 · 현장기록','현장 점검과 기록을 날짜별로 정리할 수 있어요'],
- ['site','착공서류_체크리스트.html','제출서류 체크리스트','계약·착공·준공·청구 제출서류를 빠짐없이 확인할 수 있어요'],
- ['price','표준품셈_검색_대시보드.html','표준품셈 검색','2026 건설공사 표준품셈을 항목별로 찾을 수 있어요'],
- ['price','일위대가_검색_대시보드.html','일위대가 단가 검색','일위대가 호표와 단가를 검색할 수 있어요'],
- ['price','단가검색_대시보드.html','2027 시설단가','시설공사 단가를 검색하고 비교할 수 있어요'],
- ['price','조달청_가격정보_대시보드.html','조달청 가격정보 조회','조달청 가격정보를 품목별로 조회할 수 있어요'],
- ['price','molit-faq/','질의회신 검색','국토부·국민신문고 질의회신 15,070건을 검색할 수 있어요'],
- ['doc','문서자동생성기.html','문서자동생성기','자주 쓰는 업무 문서를 서식에 맞춰 만들 수 있어요'],
- ['doc','현황보고서_작성기.html','학교시설 현황보고서 작성기','건물정보로 학교별 시설현황 보고서를 만들 수 있어요'],
- ['doc','견적이.html','견적이','견적서를 간편하게 작성하고 비교할 수 있어요']
+ ['budget','간단사업비_산출_대시보드.html','간단 사업비 산출','설계비·감리비·부대비를 한 번에 계산',0,'💰'],
+ ['budget','사업비_산출_대시보드.html','사업비 산출','사업 전체 비용을 항목별로 산출',0,'🧾'],
+ ['budget','설계용역비_산출_대시보드.html','설계용역비 산출','요율로 설계용역비 계산',0,'📐'],
+ ['budget','추산이_개략공사비_대시보드.html','추산이 개략공사비','규모·용도로 개략 공사비 추산',0,'🏗️'],
+ ['budget','간단내역서_산출_대시보드.html','간단 내역서','소규모 공사 내역서 작성',0,'📋'],
+ ['design','공사기간_산출_대시보드.html','공사기간 산정','적정 공사기간 산정·검토',0,'📅'],
+ ['design','기상데이터_체크.html','기상데이터 체크','지역별 비작업일수 확인',0,'🌦️'],
+ ['design','감리발주_방식_대시보드.html','감리 발주방식','감리·감독 발주방식 판정',0,'🔍'],
+ ['design','현장기술자_배치기준_판정기.html','기술자 배치기준','현장 배치 기술인 기준 판정',0,'👷'],
+ ['design','발주자_체크리스트.html','발주자 체크리스트','발주자 의무를 단계별로 점검',0,'☑️'],
+ ['contract','물가변동_조정_판정기.html','물가변동 판정기','ES 조정 요건 판정·조정금액 계산',1,'📈'],
+ ['contract','지연배상금_계산기.html','지연배상금 계산기','지체일수와 지연배상금·한도 계산',1,'⏰'],
+ ['contract','공기연장_간접비_산정기.html','공기연장 간접비','공기연장 간접공사비 산정',0,'⏳'],
+ ['contract','공사기간_연장_검토.html','공기연장 검토','연장 사유·기간 적정성 검토',1,'🗓️'],
+ ['contract','선금기성금준공금 정산기.html','공사계약지급 보고서','선금·기성금·준공금 지급과 정산',0,'💳'],
+ ['contract','계약_해제해지_정산기.html','해제·해지 정산기','타절 기성 정산·보증금 처리',1,'✂️'],
+ ['contract','하도급_적정성_심사_계산기.html','하도급 심사 계산기','하도급 적정성 심사 점수 계산',0,'🤝'],
+ ['contract','파일공사_정산검토_대시보드.html','파일공사 정산','파일 물량·정산 내역 검토',0,'🔩'],
+ ['site','공사현장_관리.html','공사현장 관리','현장 점검·기록을 날짜별로 정리',0,'🦺'],
+ ['site','착공서류_체크리스트.html','제출서류 체크리스트','계약·착공·준공·청구 서류 확인',0,'✅'],
+ ['price','표준품셈_검색_대시보드.html','표준품셈 검색','2026 표준품셈 항목 찾기',0,'📏'],
+ ['price','일위대가_검색_대시보드.html','일위대가 검색','일위대가 호표·단가 검색',0,'🧮'],
+ ['price','단가검색_대시보드.html','2027 시설단가','시설공사 단가 검색·비교',0,'🏷️'],
+ ['price','조달청_가격정보_대시보드.html','조달청 가격정보','조달청 가격정보 품목별 조회',0,'📦'],
+ ['price','molit-faq/','질의회신 검색','국토부·국민신문고 회신 15,070건',0,'💬'],
+ ['doc','문서자동생성기.html','문서자동생성기','업무 문서를 서식에 맞춰 생성',0,'📝'],
+ ['doc','현황보고서_작성기.html','현황보고서 작성기','학교별 시설현황 보고서 작성',0,'🏫'],
+ ['doc','견적이.html','견적이','견적서 작성·비교',0,'💵']
 ];
-var RANK=['물가변동_조정_판정기.html','지연배상금_계산기.html','공사기간_산출_대시보드.html','간단사업비_산출_대시보드.html','설계용역비_산출_대시보드.html','표준품셈_검색_대시보드.html','molit-faq/','착공서류_체크리스트.html','감리발주_방식_대시보드.html','선금기성금준공금 정산기.html'];
+var DOCK=['bible.html','물가변동_조정_판정기.html','지연배상금_계산기.html','공사기간_산출_대시보드.html','간단사업비_산출_대시보드.html','표준품셈_검색_대시보드.html','molit-faq/','착공서류_체크리스트.html'];
+var EXTRA={'bible.html':['업무 치트키','학교시설 업무 사전','📘','#FDE6E7']};
 var FLOWS=[
- ['워크플로우_전주기_대시보드.html','기획부터 준공까지','사업 전체 단계와 담당을 한눈에 볼 수 있어요'],
- ['워크플로우_설계변경_대시보드.html','설계변경 · 계약금액 조정','실정보고부터 변경계약까지 따라갈 수 있어요'],
- ['워크플로우_공기연장_대시보드.html','공기연장 · 간접비 정산','지연 사유부터 간접비 정산까지 볼 수 있어요'],
- ['워크플로우_감리방식_대시보드.html','감리 · 건설사업관리 방식','규모 확정부터 착수 관리까지 볼 수 있어요'],
- ['워크플로우_인허가_대시보드.html','학교시설 인허가','도시계획 결정부터 대장 등재까지 볼 수 있어요'],
- ['워크플로우_안전사고_대시보드.html','공사 중 안전사고 대응','초동조치부터 작업재개까지 순서대로 볼 수 있어요'],
- ['워크플로우_도시계획_대시보드.html','도시·군관리계획 결정','학교 부지 도시계획 절차를 볼 수 있어요'],
- ['워크플로우_환경영향평가_대시보드.html','환경영향평가 협의','대상 판정부터 협의 완료까지 볼 수 있어요'],
- ['워크플로우_엔지니어링평가_대시보드.html','건설엔지니어링 및 시공 평가','평가대상부터 결과 제출까지 볼 수 있어요']
+ ['워크플로우_통합보드.html','통합 보드','🗂️'],['워크플로우_전주기_대시보드.html','기획부터 준공까지','🧭'],
+ ['워크플로우_설계변경_대시보드.html','설계변경·계약금액 조정','🔄'],['워크플로우_공기연장_대시보드.html','공기연장·간접비','⏳'],
+ ['워크플로우_감리방식_대시보드.html','감리·건설사업관리 방식','🔍'],['워크플로우_인허가_대시보드.html','학교시설 인허가','🏛️'],
+ ['워크플로우_안전사고_대시보드.html','공사 중 안전사고 대응','🚨'],['워크플로우_도시계획_대시보드.html','도시·군관리계획 결정','🗺️'],
+ ['워크플로우_환경영향평가_대시보드.html','환경영향평가 협의','🌿'],['워크플로우_엔지니어링평가_대시보드.html','엔지니어링·시공 평가','📊']
 ];
 var LINKS=[
- ['국가법령정보센터','법령 원문 확인','https://www.law.go.kr'],['나라장터','입찰·계약','https://www.g2b.go.kr'],
- ['조달청','조달 정보','https://www.pps.go.kr'],['국토교통부','정책·고시','https://www.molit.go.kr'],
- ['세움터','건축행정','https://cloud.eais.go.kr'],['산업안전포털','안전보건','https://portal.kosha.or.kr'],
- ['학교알리미','학교 정보공시','https://www.schoolinfo.go.kr'],['브이월드','공간정보·지도','https://www.vworld.kr'],
- ['교행노트','교육행정 업무 정리','https://gyohaeng.pages.dev']
+ ['국가법령정보센터','https://www.law.go.kr','⚖️'],['나라장터','https://www.g2b.go.kr','🏛️'],['조달청','https://www.pps.go.kr','📦'],
+ ['국토교통부','https://www.molit.go.kr','🏗️'],['세움터','https://cloud.eais.go.kr','🏠'],['산업안전포털','https://portal.kosha.or.kr','🦺'],
+ ['학교알리미','https://www.schoolinfo.go.kr','🏫'],['브이월드','https://www.vworld.kr','🗺️'],['교행노트','https://gyohaeng.pages.dev','📓']
 ];
-var NEW='<svg class="ico-new" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
 function u(f){return BASE+encodeURI(f)}
-function catName(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].name}
+function cat(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i]}
 function byFile(f){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i][1]===f)return TOOLS[i]}
+function tile(href,name,emoji,tint,title,badge){
+  return '<a class="app" href="'+href+'" target="_blank" rel="noopener" title="'+(title||name)+' (새 창)"><span class="ico" style="--tint:'+tint+'">'+emoji+(badge?'<span class="dot">검증</span>':'')+'</span><b>'+name+'</b></a>';
+}
+function toolTile(t){return tile(u(t[1]),t[2],t[5],cat(t[0]).tint,t[2]+' — '+t[3],t[4])}
 var cur='all';
-function renderRank(){
-  document.getElementById('rank').innerHTML=RANK.map(function(f,i){var t=byFile(f);
-    return '<li><b>'+(i+1)+'</b><a href="'+u(f)+'" target="_blank" rel="noopener" title="새 창">'+t[2]+'</a><em>'+catName(t[0])+'</em></li>'}).join('');
+function renderDock(){
+  document.getElementById('dock').innerHTML=DOCK.map(function(f){
+    if(EXTRA[f]){var e=EXTRA[f];return tile(u(f),e[0],e[2],e[3],e[1])}
+    return toolTile(byFile(f));
+  }).join('');
 }
 function renderTabs(){
   var el=document.getElementById('tabs');
-  el.innerHTML=CATS.map(function(c){var n=c.id==='all'?TOOLS.length:TOOLS.filter(function(t){return t[0]===c.id}).length;
-    return '<button type="button" role="tab" data-id="'+c.id+'" aria-selected="'+(cur===c.id)+'">'+c.name+'<span>'+n+'</span></button>'}).join('');
-  Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){cur=b.dataset.id;renderTabs();renderTools()}});
+  el.innerHTML=CATS.map(function(c){return '<button type="button" role="tab" data-id="'+c.id+'" aria-selected="'+(cur===c.id)+'">'+c.name+'</button>'}).join('');
+  Array.prototype.forEach.call(el.children,function(b){b.onclick=function(){cur=b.dataset.id;renderTabs();renderCats()}});
 }
-function renderTools(){
-  var q=document.getElementById('q').value.trim().toLowerCase(),n=0,h='';
-  TOOLS.forEach(function(t){
-    if(cur!=='all'&&t[0]!==cur)return;
-    if(q&&(t[2]+' '+t[3]+' '+catName(t[0])).toLowerCase().indexOf(q)<0)return;
-    n++;
-    h+='<a class="g24-card" href="'+u(t[1])+'" target="_blank" rel="noopener"><div class="badges"><span class="g24-badge g24-badge--subtle">'+catName(t[0])+'</span>'+(t[4]?'<span class="g24-badge g24-badge--warn">검증 중</span>':'')+'</div>'+
-       '<h3>'+t[2]+'</h3><p>'+t[3]+'</p><div class="meta"><span>새 창으로 열림</span><b>열기 ›</b></div></a>';
+function renderCats(){
+  var q=document.getElementById('q').value.trim().toLowerCase(),total=0,h='';
+  CATS.slice(1).forEach(function(c){
+    if(cur!=='all'&&cur!==c.id)return;
+    var list=TOOLS.filter(function(t){return t[0]===c.id&&(!q||(t[2]+' '+t[3]+' '+c.name).toLowerCase().indexOf(q)>=0)});
+    if(!list.length)return;
+    total+=list.length;
+    h+='<div class="cat"><h3 style="--tintStrong:'+c.strong+'"><i></i>'+c.name+' <span style="font-weight:400;font-size:.875rem;color:var(--text-secondary)">'+list.length+'</span></h3><div class="apps">'+list.map(toolTile).join('')+'</div></div>';
   });
-  document.getElementById('grid').innerHTML=h||'<p class="empty">「'+q+'」에 맞는 도구가 없어요. 다른 말로 찾아보시거나 <a href="'+BASE+'bible.html">업무 치트키</a>에서 찾아보세요.</p>';
-  document.getElementById('cnt').textContent=n+'개';
+  document.getElementById('cats').innerHTML=h||'<p class="empty">「'+q+'」에 맞는 도구가 없어요. 다른 말로 찾거나 <a class="nav-a" style="color:var(--text-link);font-weight:600" href="'+BASE+'bible.html" target="_blank" rel="noopener">업무 치트키</a>에서 찾아보세요.</p>';
+  document.getElementById('cnt').textContent=total+'개';
 }
-function renderFlows(){
-  document.getElementById('flowGrid').innerHTML=FLOWS.map(function(f){
-    return '<a class="g24-card" href="'+u(f[0])+'" target="_blank" rel="noopener"><div class="badges"><span class="g24-badge g24-badge--outline">업무 흐름</span></div><h3>'+f[1]+'</h3><p>'+f[2]+'</p><div class="meta"><span>Process Board</span><b>보기 ›</b></div></a>'}).join('');
-}
-function renderLinks(){
-  document.getElementById('linkGrid').innerHTML=LINKS.map(function(l){
-    return '<a href="'+l[2]+'" target="_blank" rel="noopener" title="새 창"><span><strong>'+l[0]+'</strong><span>'+l[1]+'</span></span>'+NEW+'</a>'}).join('');
-}
-function go(){cur='all';renderTabs();renderTools();document.getElementById('tools').scrollIntoView({behavior:'smooth'})}
+function renderFlows(){document.getElementById('flowApps').innerHTML=FLOWS.map(function(f){return tile(u(f[0]),f[1],f[2],'#F8F8F8')}).join('')}
+function renderLinks(){document.getElementById('linkApps').innerHTML=LINKS.map(function(l){return tile(l[1],l[0],l[2],'#FFFFFF')}).join('')}
+function go(){cur='all';renderTabs();renderCats();document.getElementById('tools').scrollIntoView({behavior:'smooth'})}
 function kw(w){document.getElementById('q').value=w;go()}
-function tab(n){[1,2].forEach(function(i){document.getElementById('t'+i).setAttribute('aria-selected',i===n);document.getElementById('p'+i).hidden=i!==n})}
+function goHome(e){if(e)e.preventDefault();document.getElementById('q').value='';cur='all';renderTabs();renderCats();window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}
 var fsLevel=2;
-function fs(d){fsLevel=Math.max(1,Math.min(5,fsLevel+d));var h=document.documentElement;h.className=h.className.replace(/\bfs\d\b/g,'').trim();if(fsLevel!==2)h.classList.add('fs'+fsLevel);
-  try{localStorage.setItem('hubFs',fsLevel)}catch(e){}}
-try{var s=+localStorage.getItem('hubFs');if(s>=1&&s<=5){fsLevel=2;fs(s-2)}}catch(e){}
+function fs(d){fsLevel=Math.max(1,Math.min(5,fsLevel+d));var h=document.documentElement;h.className=h.className.replace(/\bfs\d\b/g,'').trim();if(fsLevel!==2)h.classList.add('fs'+fsLevel);try{localStorage.setItem('hubFs',fsLevel)}catch(e){}}
+try{var s=+localStorage.getItem('hubFs');if(s>=1&&s<=5){fs(s-2)}}catch(e){}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},1800)}
 function copy(btn){
   var code=btn.previousElementSibling,text=code.textContent,ok=function(){toast('주소를 복사했어요')};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
   function fb(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){toast('주소를 직접 선택해 복사해 주세요')}}
 }
-document.getElementById('q').addEventListener('input',function(){cur='all';renderTabs();renderTools()});
-renderRank();renderTabs();renderTools();renderFlows();renderLinks();
+var fab=document.getElementById('fab');
+window.addEventListener('scroll',function(){fab.classList.toggle('on',window.scrollY>400)},{passive:true});
+document.getElementById('q').addEventListener('input',function(){cur='all';renderTabs();renderCats()});
+renderDock();renderTabs();renderCats();renderFlows();renderLinks();
 </script>
 </body>
 </html>
