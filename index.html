@@ -167,6 +167,7 @@ main{padding:0 40px 0 44px;min-width:0}
   <div id="sideWorks"></div>
   <h4>더 보기</h4>
   <a href="#all" data-sec="all" onclick="openAll()"><span data-ic="board"></span>전체 도구 목록</a>
+  <a href="mailto:archimin@korea.kr"><span data-ic="mail"></span>문의하기</a>
   <a class="ext" href="https://github.com/seum8660" target="_blank" rel="noopener"><span data-ic="code"></span>GitHub</a>
 </aside>
 <div class="scrim" id="scrim" onclick="side(false)"></div>
@@ -201,7 +202,7 @@ main{padding:0 40px 0 44px;min-width:0}
 <footer class="footer"><div class="in">
   <strong>학교시설 미니허브</strong> · 만든 사람 승민(미니) · 전남광주통합특별시교육청 교육시설과<br>
   학교시설 담당자가 직접 만든 업무 참고용 도구 모음이며 공식 누리집이 아닙니다. 법령은 <a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터</a> 현행 원문을 확인하고, 질의회신은 법적 구속력이 없음을 유의해 주세요.<br>
-  의견·오류 제보: <a href="https://github.com/seum8660/seum8660.github.io/issues" target="_blank" rel="noopener">GitHub 의견 남기기</a> · 개인정보와 방문 기록을 수집하지 않아요.
+  문의·오류 제보: <a href="mailto:archimin@korea.kr">archimin@korea.kr</a> 로 메일 주세요 · 이 사이트는 개인정보와 방문 기록을 수집하지 않아요.
 </div></footer>
 
 <button class="fab" id="fab" type="button" onclick="goHome(event)" aria-label="홈으로"><span data-ic="home"></span></button>
@@ -251,6 +252,7 @@ var IC={
 };
 IC.home='<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>';
 IC.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+IC.mail='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>';
 IC.code='<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>';
 IC.plug='<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>';
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||IC.doc)+'</svg>'}
