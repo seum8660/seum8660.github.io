@@ -146,6 +146,9 @@ main{padding:0 40px 0 44px;min-width:0}
 .book .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--blue);background:var(--blue-50);border-radius:var(--r-full);padding:4px 11px}
 .book h3{margin-top:10px;font-size:1.375rem;letter-spacing:-.03em;line-height:1.35}
 .book .lead{margin-top:10px;font-size:1rem;color:var(--text);line-height:1.7}
+.book .pts{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.book .pts li{display:flex;gap:8px;font-size:.9375rem;color:var(--text);line-height:1.6}
+.book .pts li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);margin-top:.65em;flex:none}
 .book .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
 .book .fact{background:var(--tile);border-radius:var(--r-md);padding:12px 16px}
 .book .fact b{display:block;font-size:.75rem;color:var(--mute);font-weight:700;margin-bottom:3px}
@@ -241,8 +244,14 @@ body.noscroll{overflow:hidden}
       <a class="cover" href="#read" onclick="openBook(event)" aria-label="학교시설 치트키 책 보기"><img src="https://seum8660.github.io/school_bible/assets/%ED%95%99%EA%B5%90%EC%8B%9C%EC%84%A4_%EC%B9%98%ED%8A%B8%ED%82%A4_%ED%91%9C%EC%A7%80_20261125.jpg" width="240" height="353" alt="학교시설 치트키 책 표지" loading="lazy"></a>
       <div>
         <span class="tag">새 책 발간</span>
-        <h3>「학교시설 치트키」 책이 나왔어요</h3>
-        <p class="lead">기획·설계·시공부터 건설사업관리(감리)·준공·안전점검·계약·인허가까지, 학교시설 업무 81개를 8부로 정리했어요. 처음 맡은 업무도 이 책 한 권으로 시작할 수 있어요.</p>
+        <h3>「학교시설 치트키」, 처음 맡은 학교시설 업무가 막막할 때 펼치는 책</h3>
+        <p class="lead">학교시설 업무는 기획부터 설계, 시공, 감리, 준공, 안전점검, 계약, 인허가까지 이어지고, 단계마다 따라야 할 법령과 절차가 다릅니다. 이 책은 그 흐름을 8부, 업무 81개로 나누어 「언제, 무엇을, 어떤 근거로」 처리하는지 한눈에 볼 수 있게 정리했습니다.</p>
+        <ul class="pts">
+          <li>근거 법령은 해석을 붙이지 않고 원문 문구 그대로 실었습니다.</li>
+          <li>매뉴얼·지침 요약과 꼭 알아야 할 질의회신 30을 함께 실어 바로 실무에 쓸 수 있습니다.</li>
+          <li>신안 섬 지역 공사 특별편으로 도서지역 공사의 운반·할증 실무까지 담았습니다.</li>
+        </ul>
+        <p class="lead">신규 공무원에게는 첫 길잡이가, 경력자에게는 빠른 확인용 사전이 되어 줄 책입니다.</p>
         <div class="facts">
           <div class="fact"><b>구성</b><span>업무 81개 · 8부</span></div>
           <div class="fact"><b>발행처</b><span>전남광주통합특별시신안교육지원청</span></div>
