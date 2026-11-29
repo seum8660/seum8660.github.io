@@ -134,6 +134,41 @@ main{padding:0 40px 0 44px;min-width:0}
 .note{display:flex;gap:8px;align-items:center;font-size:.8125rem;color:var(--mute);margin-top:14px}
 .note i{width:6px;height:6px;border-radius:50%;background:var(--warn);flex:none}
 
+/* 책 소식 */
+.news{display:flex;align-items:center;gap:10px;max-width:640px;margin-bottom:18px;padding:10px 12px 10px 14px;background:#fff;border-radius:var(--r-md);font-size:.875rem;color:var(--text);cursor:pointer;transition:box-shadow var(--t)}
+.news:hover{box-shadow:0 0 0 2px var(--blue-50)}
+.news .tg{flex:none;background:var(--blue);color:#fff;border-radius:var(--r-full);padding:3px 10px;font-size:.75rem;font-weight:700}
+.news b{color:var(--ink)}
+.news .go{margin-left:auto;flex:none;color:var(--blue);font-weight:700;font-size:.8125rem;white-space:nowrap}
+.book{display:grid;grid-template-columns:180px minmax(0,1fr);gap:30px;align-items:start;border:1px solid var(--line);border-radius:var(--r-xl);padding:30px}
+.book .cover{display:block;width:180px;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);background:var(--tile);cursor:pointer}
+.book .cover img{display:block;width:100%;height:auto}
+.book .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--blue);background:var(--blue-50);border-radius:var(--r-full);padding:4px 11px}
+.book h3{margin-top:10px;font-size:1.375rem;letter-spacing:-.03em;line-height:1.35}
+.book .lead{margin-top:10px;font-size:1rem;color:var(--text);line-height:1.7}
+.book .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.book .fact{background:var(--tile);border-radius:var(--r-md);padding:12px 16px}
+.book .fact b{display:block;font-size:.75rem;color:var(--mute);font-weight:700;margin-bottom:3px}
+.book .fact span{font-size:.9rem;color:var(--ink);font-weight:600;line-height:1.5}
+.book .actions{margin-top:20px}
+.btn svg.i{width:18px;height:18px;stroke-width:2}
+@media (max-width:700px){.book{grid-template-columns:1fr;padding:22px 20px;gap:18px}.book .cover{width:132px}.book .facts{grid-template-columns:1fr}}
+@media (max-width:600px){.news{font-size:.8125rem}.news .go{display:none}}
+/* 책 보기 창 */
+.viewer{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#fff}
+.viewer.on{display:flex}
+.viewer .vh{flex:none;height:56px;display:flex;align-items:center;gap:8px;padding:0 10px 0 16px;border-bottom:1px solid var(--line)}
+.viewer .vh b{flex:1;min-width:0;color:var(--ink);font-size:.9375rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.viewer .vh .btn{min-height:38px;padding:0 12px;font-size:.8125rem}
+.viewer .vb{position:relative;flex:1;min-height:0}
+.viewer iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.viewer .ld{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;color:var(--sub);font-size:.9375rem;background:#fff}
+.viewer .ld.off{display:none}
+.viewer .ld i{display:block;width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:3px solid var(--blue-50);border-top-color:var(--blue);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.noscroll{overflow:hidden}
+@media (max-width:600px){.viewer .vh .nw span:last-child{display:none}}
+
 /* 푸터·떠있는 버튼 */
 .footer{margin-top:72px;background:var(--tile)}
 .footer .in{max-width:1320px;margin:0 auto;padding:28px 24px 40px;font-size:.8125rem;color:var(--sub);line-height:1.9}
@@ -145,7 +180,7 @@ main{padding:0 40px 0 44px;min-width:0}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:var(--r-full);padding:10px 18px;font-size:.875rem;opacity:0;transition:opacity var(--t);pointer-events:none;z-index:70}
 .toast.on{opacity:1}
 
-@media (max-width:1100px){.works{grid-template-columns:1fr}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){.works{grid-template-columns:minmax(0,1fr)}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:960px){
   .layout{display:block}.menu-btn{display:grid}
   .side{position:fixed;z-index:60;left:0;top:0;height:100vh;width:276px;background:#fff;border-right:0;box-shadow:0 8px 24px rgba(0,0,0,.10);transform:translateX(-105%);transition:transform var(--t)}
@@ -174,6 +209,8 @@ main{padding:0 40px 0 44px;min-width:0}
 <aside class="side" id="side" aria-label="사이드 메뉴">
   <h4>바로가기</h4>
   <a href="#top" data-sec="top" onclick="goHome(event)"><span data-ic="home"></span>홈</a>
+  <a href="#book" data-sec="book" onclick="side(false)"><span data-ic="book"></span>치트키 책 소식</a>
+  <a href="#read" onclick="openBook(event)"><span data-ic="eye"></span>책 바로 보기</a>
   <h4>내가 만든 것</h4>
   <div id="sideWorks"></div>
   <h4>더 보기</h4>
@@ -186,6 +223,7 @@ main{padding:0 40px 0 44px;min-width:0}
 
 <main id="top">
   <section class="hero" aria-labelledby="h1">
+    <a class="news" href="#read" onclick="openBook(event)"><span class="tg">새 책</span><span><b>「학교시설 치트키」</b> 책이 나왔어요. 사이트에서 바로 읽어 보세요.</span><span class="go">책 보기 ›</span></a>
     <div class="eyebrow"><i></i>학교시설 담당자 승민(claude_min)의 업무 도구</div>
     <h1 id="h1">현장에서 필요해서<br><em>직접 만들었어요.</em></h1>
     <p>학교시설 업무를 하며 불편했던 것들을 하나씩 도구로 만들었어요. 업무 사전부터 AI 연결, 계약·정산 계산기까지 필요한 것을 골라 쓰세요.</p>
@@ -195,6 +233,25 @@ main{padding:0 40px 0 44px;min-width:0}
       <input id="q" type="search" placeholder="찾는 도구가 있나요? 예) 지연배상금, 공사기간">
       <button type="submit" aria-label="찾기"><span data-ic="search"></span></button>
     </form>
+  </section>
+
+  <section class="section" id="book" aria-labelledby="h-book">
+    <div class="sh"><h2 id="h-book">책 소식</h2><p>학교시설 업무를 한 권으로 정리한 「학교시설 치트키」를 펴냈어요.</p></div>
+    <div class="book">
+      <a class="cover" href="#read" onclick="openBook(event)" aria-label="학교시설 치트키 책 보기"><img src="https://seum8660.github.io/school_bible/assets/%ED%95%99%EA%B5%90%EC%8B%9C%EC%84%A4_%EC%B9%98%ED%8A%B8%ED%82%A4_%ED%91%9C%EC%A7%80_20261125.jpg" width="240" height="353" alt="학교시설 치트키 책 표지" loading="lazy"></a>
+      <div>
+        <span class="tag">새 책 발간</span>
+        <h3>「학교시설 치트키」 책이 나왔어요</h3>
+        <p class="lead">기획·설계·시공부터 건설사업관리(감리)·준공·안전점검·계약·인허가까지, 학교시설 업무 81개를 8부로 정리했어요. 처음 맡은 업무도 이 책 한 권으로 시작할 수 있어요.</p>
+        <div class="facts">
+          <div class="fact"><b>구성</b><span>업무 81개 · 8부</span></div>
+          <div class="fact"><b>발행처</b><span>전남광주통합특별시신안교육지원청</span></div>
+          <div class="fact"><b>발간등록번호</b><span>전남광주교육2026-7140000-001391-01</span></div>
+          <div class="fact"><b>이용</b><span>비매품 · 공공누리 제1유형(출처 표시)</span></div>
+        </div>
+        <div class="actions"><a class="btn btn-primary" href="#read" onclick="openBook(event)"><span data-ic="eye"></span>여기서 책 보기</a><a class="btn btn-secondary" href="" id="bookNew" target="_blank" rel="noopener"><span data-ic="share"></span>새 창으로 열기</a></div>
+      </div>
+    </div>
   </section>
 
   <section class="section" id="works" aria-labelledby="h-works">
@@ -238,6 +295,10 @@ main{padding:0 40px 0 44px;min-width:0}
 
 <button class="fab" id="fab" type="button" onclick="goHome(event)" aria-label="홈으로"><span data-ic="home"></span></button>
 <div class="toast" id="toast" role="status"></div>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="학교시설 치트키 책 보기">
+  <div class="vh"><b>학교시설 치트키</b><a class="btn btn-secondary nw" id="viewerNew" href="" target="_blank" rel="noopener"><span data-ic="share"></span><span>새 창</span></a><button class="btn btn-primary" type="button" onclick="closeBook()" aria-label="책 닫기"><span data-ic="close"></span>닫기</button></div>
+  <div class="vb"><div class="ld" id="viewerLd"><div><i></i>책을 불러오고 있어요.<br><small>처음 열 때는 조금 걸릴 수 있어요.</small></div></div></div>
+</div>
 
 <script>
 var IC={
@@ -286,6 +347,8 @@ IC.search='<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
 IC.mail='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>';
 IC.user='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>';
 IC.code='<path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/>';
+IC.close='<path d="M6 6l12 12M18 6L6 18"/>';
+IC.share='<path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>';
 IC.plug='<path d="M9 2v6M15 2v6"/><path d="M6 8h12v4a6 6 0 0 1-12 0z"/><path d="M12 18v4"/>';
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+(IC[n]||IC.doc)+'</svg>'}
 
@@ -312,6 +375,8 @@ var T={
  report:['현황보고서_작성기.html','현황보고서 작성기','학교별 시설현황 보고서'],quote:['견적이.html','견적이','견적서 작성·비교'],
  simple:['간단내역서_산출_대시보드.html','간단 내역서','소규모 공사 내역서']
 };
+var BOOK=B+'book/'+encodeURIComponent('학교시설_치트키_전자책_20261125.html');
+T.book=['book/학교시설_치트키_전자책_20261125.html','학교시설 치트키 책','업무 81개·8부 전자책 바로 읽기'];
 var WORKS=[
  {id:'w-bible',wide:1,icon:'book',kind:'업무 사전 · 웹사이트',title:'학교시설업무 치트키',
   desc:'처음 학교시설 업무를 맡은 사람이 선배에게 묻듯 찾아볼 수 있게 만든 업무 사전이에요.',
@@ -350,7 +415,7 @@ function renderWorks(){
       '<p class="desc">'+w.desc+'</p><ul>'+w.pts.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>';
     if(w.tools)h+='<div class="chips">'+w.tools.map(chip).join('')+'</div>';
     if(w.url)h+='<div class="url"><code>'+w.url+'</code><button class="btn" type="button" onclick="copy(this)">주소 복사</button></div><p class="howto">claude.ai 설정 → 커넥터 → 사용자 지정 커넥터 추가 → 주소 붙여 넣기</p>';
-    if(w.open)h+='<div class="actions"><a class="btn btn-primary" href="'+u(T[w.open][0])+'" target="_blank" rel="noopener">치트키 열기</a><a class="btn btn-secondary" href="'+u(T.faq[0])+'" target="_blank" rel="noopener">질의회신 검색</a></div>';
+    if(w.open)h+='<div class="actions"><a class="btn btn-primary" href="'+u(T[w.open][0])+'" target="_blank" rel="noopener">치트키 열기</a><a class="btn btn-secondary" href="#read" onclick="openBook(event)">치트키 책 보기</a><a class="btn btn-secondary" href="'+u(T.faq[0])+'" target="_blank" rel="noopener">질의회신 검색</a></div>';
     return h+'</article>';
   }).join('');
 }
@@ -375,14 +440,14 @@ function openAll(){document.getElementById('all').open=true;side(false)}
 function side(o){document.getElementById('side').classList.toggle('open',o);document.getElementById('scrim').classList.toggle('open',o)}
 function goHome(e){if(e)e.preventDefault();document.getElementById('q').value='';search();side(false);window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname)}
 function markSide(){
-  var ids=['all','about'].concat(WORKS.map(function(w){return w.id}).reverse()),y=window.scrollY+140,act='top';
+  var ids=['all','about'].concat(WORKS.map(function(w){return w.id}).reverse(),['book']),y=window.scrollY+140,act='top';
   for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&el.getBoundingClientRect().top+window.scrollY<=y){act=ids[i];break}}
   if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4)act='all';
   Array.prototype.forEach.call(document.querySelectorAll('.side [data-sec]'),function(a){a.classList.toggle('on',a.dataset.sec===act)});
   document.getElementById('fab').classList.toggle('on',window.scrollY>400);
 }
 window.addEventListener('scroll',markSide,{passive:true});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')side(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){side(false);closeBook()}});
 var fsLevel=2;
 function fs(d){fsLevel=Math.max(1,Math.min(5,fsLevel+d));var h=document.documentElement;h.className=h.className.replace(/\bfs\d\b/g,'').trim();if(fsLevel!==2)h.classList.add('fs'+fsLevel);try{localStorage.setItem('hubFs',fsLevel)}catch(e){}}
 try{var s=+localStorage.getItem('hubFs');if(s>=1&&s<=5){fs(s-2)}}catch(e){}
@@ -392,7 +457,25 @@ function copy(btn){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
   function fb(){var r=document.createRange();r.selectNodeContents(code);var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){toast('주소를 직접 선택해 복사해 주세요')}}
 }
+var bookPushed=false;
+function openBook(e){
+  if(e)e.preventDefault();side(false);
+  var v=document.getElementById('viewer'),b=v.querySelector('.vb');
+  if(!b.querySelector('iframe')){var f=document.createElement('iframe');f.title='학교시설 치트키 책';f.src=BOOK;f.onload=function(){document.getElementById('viewerLd').classList.add('off')};b.appendChild(f)}
+  v.classList.add('on');document.body.classList.add('noscroll');
+  if(location.hash!=='#read'){history.pushState(null,'','#read');bookPushed=true}
+  v.querySelector('.vh button').focus();
+}
+function closeBook(back){
+  var v=document.getElementById('viewer');if(!v.classList.contains('on'))return;
+  v.classList.remove('on');document.body.classList.remove('noscroll');
+  if(back!==false&&location.hash==='#read'){if(bookPushed)history.back();else history.replaceState(null,'',location.pathname+'#book')}
+  bookPushed=false;
+}
+window.addEventListener('popstate',function(){if(location.hash!=='#read')closeBook(false)});
+document.getElementById('bookNew').href=BOOK;document.getElementById('viewerNew').href=BOOK;
 renderWorks();renderGroups();renderSide();markSide();
+if(location.hash==='#read')openBook();
 </script>
 </body>
 </html>
