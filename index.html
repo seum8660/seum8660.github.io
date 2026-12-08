@@ -155,6 +155,13 @@ main{padding:0 40px 0 44px;min-width:0}
 .book .fact span{font-size:.9rem;color:var(--ink);font-weight:600;line-height:1.5}
 .book .actions{margin-top:20px}
 .btn svg.i{width:18px;height:18px;stroke-width:2}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:30px;align-items:center;margin-top:18px;border:1px solid var(--line);border-radius:var(--r-xl);padding:30px}
+.promo .tag{display:inline-block;font-size:.75rem;font-weight:700;color:var(--blue);background:var(--blue-50);border-radius:var(--r-full);padding:4px 11px}
+.promo h3{margin-top:10px;font-size:1.375rem;letter-spacing:-.03em;line-height:1.35}
+.promo .lead{margin-top:10px;font-size:1rem;color:var(--text);line-height:1.7}
+.promo .credit{margin-top:14px;font-size:.8125rem;color:var(--mute)}
+.promo video{display:block;width:240px;height:auto;aspect-ratio:9/16;border-radius:14px;background:#111;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+@media (max-width:700px){.promo{grid-template-columns:1fr;padding:22px 20px;gap:18px}.promo video{width:100%;max-width:280px;margin:0 auto}}
 @media (max-width:700px){.book{grid-template-columns:1fr;padding:22px 20px;gap:18px}.book .cover{width:132px}.book .facts{grid-template-columns:1fr}}
 @media (max-width:600px){.news{font-size:.8125rem}.news .go{display:none}}
 /* 책 보기 창 */
@@ -260,6 +267,15 @@ body.noscroll{overflow:hidden}
         </div>
         <div class="actions"><a class="btn btn-primary" href="#read" onclick="openBook(event)"><span data-ic="eye"></span>여기서 책 보기</a><a class="btn btn-secondary" href="" id="bookNew" target="_blank" rel="noopener"><span data-ic="share"></span>새 창으로 열기</a></div>
       </div>
+    </div>
+    <div class="promo">
+      <div>
+        <span class="tag">홍보 영상</span>
+        <h3>1분 영상으로 먼저 만나는 「학교시설 치트키」</h3>
+        <p class="lead">책에 무엇이 담겼는지 79초 영상으로 정리했어요. 재생 버튼을 누르면 소리와 함께 볼 수 있어요.</p>
+        <p class="credit">음악: Upbeat Corporate — Wavecont (Pixabay)</p>
+      </div>
+      <video controls playsinline preload="none" poster="assets/%ED%95%99%EA%B5%90%EC%8B%9C%EC%84%A4%EC%B9%98%ED%8A%B8%ED%82%A4_%ED%99%8D%EB%B3%B4%EC%98%81%EC%83%81_%EB%8C%80%ED%91%9C%EC%9E%A5%EB%A9%B4_2026-12-08.jpg" width="240" height="427" aria-label="학교시설 치트키 홍보 영상"><source src="assets/%ED%95%99%EA%B5%90%EC%8B%9C%EC%84%A4%EC%B9%98%ED%8A%B8%ED%82%A4_%ED%99%8D%EB%B3%B4%EC%98%81%EC%83%81_%EC%9D%B8%EC%8A%A4%ED%83%80%EC%84%B8%EB%A1%9C_%EC%9D%8C%EC%9B%90%EC%82%BD%EC%9E%85_2026-12-08.mp4" type="video/mp4"></video>
     </div>
   </section>
 
